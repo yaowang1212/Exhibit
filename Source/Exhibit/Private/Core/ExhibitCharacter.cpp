@@ -4,6 +4,8 @@
 #include "Core/ExhibitCharacter.h"
 #include "Camera/CameraComponent.h"
 #include "InputAction.h"
+#include "Inventory/InventoryComponent.h"
+#include "Interactables/InteractComponent.h"
 
 
 // Sets default values
@@ -14,7 +16,8 @@ AExhibitCharacter::AExhibitCharacter()
 	
 	//创建摄像机组件
 	playCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("PlayCamera"));
-	check(playCamera!=nullptr);
+	check(playCamera != nullptr);
+	
 	//附加到角色头部
 	playCamera->SetupAttachment(GetMesh());
     
@@ -25,6 +28,16 @@ AExhibitCharacter::AExhibitCharacter()
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationRoll = false;
 	bUseControllerRotationYaw = true;
+	
+	//创建库存组件
+	InventoryComp = CreateDefaultSubobject<UInventoryComponent>("InventoryComp");
+	check(InventoryComp != nullptr);
+	
+	//创建交互组件
+	InteractComp = CreateDefaultSubobject<UInteractComponent>("InteractComp");
+	check(InteractComp != nullptr);
+	
+	
 }
 
 // Called when the game starts or when spawned
@@ -92,6 +105,11 @@ void AExhibitCharacter::Interact()
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(-1,5,FColor::Blue,FString::Printf(TEXT("交互键触发")));
+	}
+	
+	if (InteractComp)
+	{
+		InteractComp->TryInteract();
 	}
 }
 

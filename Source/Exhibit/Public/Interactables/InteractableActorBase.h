@@ -10,6 +10,7 @@ class UStaticMeshComponent;
 class USphereComponent;
 class UDataTable;
 class UItemDefinitionDataAsset;
+class UWidgetComponent;
 
 
 UCLASS()
@@ -46,11 +47,18 @@ public:
 	UPROPERTY(EditAnywhere,BlueprintReadOnly ,Category = "InteractableData | Sphere")
 	TObjectPtr<USphereComponent> SphereComponent;
 	
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="InteractableData | Widget")
+	TObjectPtr<UWidgetComponent> InteractableWidget;
+	
 #if WITH_EDITOR
 	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override; // ✅ 加上 virtual 和 override
 #endif
 	
 	void Initialize();
+	
+	void ShowWidget();
+	
+	void HideWidget();
 	
 	UFUNCTION(BlueprintImplementableEvent)
 	void ItemAscending();

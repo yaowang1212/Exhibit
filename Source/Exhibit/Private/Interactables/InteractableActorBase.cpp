@@ -4,10 +4,11 @@
 #include "Interactables/InteractableActorBase.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SphereComponent.h"
+#include "Components/WidgetComponent.h"
 #include "Core/ExhibitCharacter.h"
 #include "Data/ItemData.h"
 #include "Data/ItemDefinitionDataAsset.h"
-
+#include "UI/UI_ExhibitNameWidget.h"
 
 // Sets default values
 AInteractableActorBase::AInteractableActorBase()
@@ -21,8 +22,25 @@ AInteractableActorBase::AInteractableActorBase()
 	SphereComponent = CreateDefaultSubobject<USphereComponent>(TEXT("SphereComponent"));
 	check(SphereComponent!=nullptr);
 	
+	SphereComponent->SetupAttachment(RootComponent);
 	ExhibitMesh->SetupAttachment(SphereComponent);
 	SphereComponent->SetSphereRadius(100.0f);
+	
+	InteractableWidget = CreateDefaultSubobject<UWidgetComponent>(TEXT("InteractableWidget"));
+	check(InteractableWidget!=nullptr);
+	
+	// 调整位置，把控件抬高到展品上方
+	InteractableWidget->SetRelativeLocation(FVector(0.f, 0.f, 50.f));
+	// 让控件始终面向玩家（Billboard效果）
+	InteractableWidget->SetWidgetSpace(EWidgetSpace::Screen);
+	InteractableWidget->SetupAttachment(SphereComponent);
+	// 构造函数里默认隐藏
+	InteractableWidget->SetVisibility(false);
+	// 设置控件的绘制大小（单位是像素）
+	// 提高渲染分辨率，字不会模糊
+	InteractableWidget->SetDrawSize(FVector2D(500.f, 100.f));
+	// 控制在屏幕上实际显示的大小
+	InteractableWidget->SetRelativeScale3D(FVector(0.3f, 0.3f, 0.3f));
 	
 }
 
@@ -85,7 +103,10 @@ void AInteractableActorBase::PostEditChangeProperty(FPropertyChangedEvent& Prope
 }
 void AInteractableActorBase::Initialize()
 {
-	GEngine->AddOnScreenDebugMessage(-1,5,FColor::Blue,TEXT("交互物体初始化"));
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1,5,FColor::Blue,TEXT("交互物体初始化"));
+	}
 	
 	if (InteractableDataTable && !ID.IsNone())
 	{
@@ -96,7 +117,7 @@ void AInteractableActorBase::Initialize()
 			return;
 		}
 		
-		UItemDefinitionDataAsset* TempItemDis = TempTableRow->ItemDataAsset.Get();
+		UItemDefinitionDataAsset* TempItemDis = TempTableRow->ItemDataAsset.LoadSynchronous();
 		if (!TempItemDis) // ✅ 检查空指针
 		{
 			UE_LOG(LogTemp, Warning, TEXT("Initialize: ItemDataAsset 未加载 (ID=%s)"), *ID.ToString());
@@ -116,13 +137,36 @@ void AInteractableActorBase::Initialize()
 	}
 }
 
+void AInteractableActorBase::ShowWidget()
+{
+	if (InteractableWidget)
+	{
+		InteractableWidget->SetVisibility(true);
+		
+		// 拿到 Widget 实例，转成我们的类型
+		UUI_ExhibitNameWidget* NameWidget = Cast<UUI_ExhibitNameWidget>(InteractableWidget->GetWidget());
+		if (NameWidget && ReferenceItem)
+		{
+			NameWidget->SetExhibitName(ReferenceItem->Name);
+		}
+	}
+}
+
+void AInteractableActorBase::HideWidget()
+{
+	if (InteractableWidget)
+	{
+		InteractableWidget->SetVisibility(false);
+	}
+}
+
 void AInteractableActorBase::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+                                                  UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	
 	if (AExhibitCharacter* character = Cast<AExhibitCharacter>(OtherActor))
 	{
-		ItemAscending();
+		//ItemAscending();
 		GEngine->AddOnScreenDebugMessage(-1,5,FColor::Blue,FString::Printf(TEXT("角色触碰")));
 		
 	}

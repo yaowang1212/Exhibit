@@ -13,6 +13,8 @@
 class UInputMappingContext;
 class UInputAction;
 class UCameraComponent;
+class UInventoryComponent;
+class UInteractComponent;
 
 UCLASS()
 class EXHIBIT_API AExhibitCharacter : public ACharacter
@@ -55,9 +57,14 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly,Category="Play|Camera")
 	TObjectPtr<UCameraComponent> playCamera;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
+	TObjectPtr<UInventoryComponent> InventoryComp;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
+	TObjectPtr<UInteractComponent> InteractComp;
+	
 
-	
-	
 public:
 	UFUNCTION()
 	void Move(const FInputActionValue& value);
