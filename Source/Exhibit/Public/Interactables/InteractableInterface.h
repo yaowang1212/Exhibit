@@ -22,4 +22,20 @@ class EXHIBIT_API IInteractableInterface
 
 	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
+	
+	UFUNCTION(BlueprintNativeEvent)
+	void ShowWidget();
+
+	UFUNCTION(BlueprintNativeEvent)
+	void HideWidget();
+
+	UFUNCTION(BlueprintNativeEvent)
+	void OnInteract(AActor* Interactor);
+	
+	UFUNCTION(BlueprintNativeEvent)
+	void OnShowWidget();
+
+	UFUNCTION(BlueprintNativeEvent)
+	void OnHideWidget();
+	
 };

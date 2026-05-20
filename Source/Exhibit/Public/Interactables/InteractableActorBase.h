@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Interactables/InteractableInterface.h"
 #include "InteractableActorBase.generated.h"
 
 class UStaticMeshComponent;
@@ -14,7 +15,7 @@ class UWidgetComponent;
 
 
 UCLASS()
-class EXHIBIT_API AInteractableActorBase : public AActor
+class EXHIBIT_API AInteractableActorBase : public AActor,public IInteractableInterface
 {
 	GENERATED_BODY()
 
@@ -49,6 +50,7 @@ public:
 	
 	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="InteractableData | Widget")
 	TObjectPtr<UWidgetComponent> InteractableWidget;
+
 	
 #if WITH_EDITOR
 	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override; // ✅ 加上 virtual 和 override
@@ -56,9 +58,10 @@ public:
 	
 	void Initialize();
 	
-	void ShowWidget();
-	
-	void HideWidget();
+	// 改成 override 实现接口
+	virtual void ShowWidget_Implementation() override;
+	virtual void HideWidget_Implementation() override;
+	virtual void OnInteract_Implementation(AActor* Interactor) override;
 	
 	UFUNCTION(BlueprintImplementableEvent)
 	void ItemAscending();

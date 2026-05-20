@@ -15,7 +15,6 @@ UInteractComponent::UInteractComponent()
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
-
 	// ...
 }
 
@@ -24,6 +23,7 @@ UInteractComponent::UInteractComponent()
 void UInteractComponent::BeginPlay()
 {
 	Super::BeginPlay();
+	
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(-1,5,FColor::Green,FString::Printf(TEXT("交互组件初始化")));
@@ -50,6 +50,7 @@ void UInteractComponent::TickComponent(float DeltaTime, ELevelTick TickType,FAct
 	TraceForInteractable();
 }
 
+
 void UInteractComponent::TryInteract()
 {
 	AExhibitPlayerController* PC = Cast<AExhibitPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
@@ -64,9 +65,13 @@ void UInteractComponent::TryInteract()
 	}
 
 	// UI 没开，检查当前是否有交互目标
-	if (CurrentInteractable.IsValid() && CurrentInteractable->ReferenceItem)
+	if (CurrentInteractable.IsValid())
 	{
-		PC->ShowExhibitDetail(CurrentInteractable->ReferenceItem);
+		AInteractableActorBase* Interactable = Cast<AInteractableActorBase>(CurrentInteractable.Get());
+		if (Interactable && Interactable->ReferenceItem)
+		{
+			PC->ShowExhibitDetail(Interactable->ReferenceItem, Interactable);
+		}
 	}
 }
 
@@ -91,51 +96,65 @@ void UInteractComponent::TraceForInteractable()
 		HitResult,
 		Start,
 		End,
-		ECC_Visibility, // 用 Visibility 通道，和普通可见物体一致
+		ECC_GameTraceChannel1, // 
 		Params
 	);
 	
-	// ====== 调试显示 ======
-	/*if (bHit && Cast<AInteractableActorBase>(HitResult.GetActor()))
+	
+	if (bDebug)
 	{
-		// 打到交互物体：绿色
-		DrawDebugLine(GetWorld(), Start, HitResult.ImpactPoint, FColor::Green, false, -1, 0, 1.5f);
-		DrawDebugSphere(GetWorld(), HitResult.ImpactPoint, 2.f, 8, FColor::Green, false, -1);
+		// ====== 调试显示 ======
+		if (bHit && Cast<AInteractableActorBase>(HitResult.GetActor()))
+		{
+			// 打到交互物体：绿色
+			DrawDebugLine(GetWorld(), Start, HitResult.ImpactPoint, FColor::Green, false, -1, 0, 1.5f);
+			DrawDebugSphere(GetWorld(), HitResult.ImpactPoint, 2.f, 8, FColor::Green, false, -1);
+		}
+		else
+		{
+			// 没打到或打到普通物体：红色
+			DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, -1, 0, 1.5f);
+		}
+		// ====== 调试结束 ======
 	}
-	else
-	{
-		// 没打到或打到普通物体：红色
-		DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, -1, 0, 1.5f);
-	}*/
-	// ====== 调试结束 ======
+	
 
 	// 尝试把打到的 Actor 转成 InteractableActorBase
 	// 如果没打到或者打到的不是交互物体，HitInteractable 就是 nullptr
-	AInteractableActorBase* HitInteractable = nullptr;
-	if (bHit)
+	//AInteractableActorBase* HitInteractable = nullptr;
+	
+	IInteractableInterface* HitInteractable = nullptr;
+	
+	if (bHit && HitResult.GetActor())
 	{
-		HitInteractable = Cast<AInteractableActorBase>(HitResult.GetActor());
+		HitInteractable = Cast<IInteractableInterface>(HitResult.GetActor());
 	}
 
 	// 只有目标发生变化时才更新
 	// 为什么要判断变化？
 	// 因为每帧都调用 ShowWidget/HideWidget 没有意义，只在切换时处理一次就够了
-	if (HitInteractable != CurrentInteractable.Get())
+	if (HitInteractable != Cast<IInteractableInterface>(CurrentInteractable.Get()))
 	{
 		// 隐藏上一个
 		if (CurrentInteractable.IsValid())
 		{
-			CurrentInteractable->HideWidget();
+			IInteractableInterface* OldInteractable = Cast<IInteractableInterface>(CurrentInteractable.Get());
+			if (OldInteractable)
+			{
+				IInteractableInterface::Execute_HideWidget(CurrentInteractable.Get());
+			}
 		}
 
 		// 显示新的
 		if (HitInteractable)
 		{
-			HitInteractable->ShowWidget();
+			IInteractableInterface::Execute_ShowWidget(HitResult.GetActor());
+			CurrentInteractable = HitResult.GetActor();
 		}
-
-		// 更新缓存
-		CurrentInteractable = HitInteractable;
+		else
+		{
+			CurrentInteractable = nullptr;
+		}
 	}
 }
 

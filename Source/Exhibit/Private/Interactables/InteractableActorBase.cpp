@@ -42,6 +42,15 @@ AInteractableActorBase::AInteractableActorBase()
 	// 控制在屏幕上实际显示的大小
 	InteractableWidget->SetRelativeScale3D(FVector(0.3f, 0.3f, 0.3f));
 	
+	// 球体响应自定义通道
+	SphereComponent->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	SphereComponent->SetCollisionObjectType(ECC_GameTraceChannel1);
+	SphereComponent->SetCollisionResponseToAllChannels(ECR_Ignore);
+	SphereComponent->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Block);
+
+	// 模型不响应射线
+	ExhibitMesh->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Ignore);
+	
 }
 
 // Called when the game starts or when spawned
@@ -49,9 +58,11 @@ void AInteractableActorBase::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	//绑定碰撞
 	SphereComponent->OnComponentBeginOverlap.AddUniqueDynamic(this,&AInteractableActorBase::OnSphereBeginOverlap);
 	SphereComponent->OnComponentEndOverlap.AddUniqueDynamic(this,&AInteractableActorBase::OnSphereEndOverlap);
 	
+	//初始化
 	Initialize();
 	
 }
@@ -101,6 +112,7 @@ void AInteractableActorBase::PostEditChangeProperty(FPropertyChangedEvent& Prope
 		}
 	}
 }
+
 void AInteractableActorBase::Initialize()
 {
 	if (GEngine)
@@ -137,7 +149,7 @@ void AInteractableActorBase::Initialize()
 	}
 }
 
-void AInteractableActorBase::ShowWidget()
+void AInteractableActorBase::ShowWidget_Implementation()
 {
 	if (InteractableWidget)
 	{
@@ -152,7 +164,7 @@ void AInteractableActorBase::ShowWidget()
 	}
 }
 
-void AInteractableActorBase::HideWidget()
+void AInteractableActorBase::HideWidget_Implementation()
 {
 	if (InteractableWidget)
 	{
@@ -160,18 +172,21 @@ void AInteractableActorBase::HideWidget()
 	}
 }
 
+void AInteractableActorBase::OnInteract_Implementation(AActor* Interactor)
+{
+	IInteractableInterface::OnInteract_Implementation(Interactor);
+	
+}
+
 void AInteractableActorBase::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
                                                   UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	
-	if (AExhibitCharacter* character = Cast<AExhibitCharacter>(OtherActor))
+	/*if (AExhibitCharacter* character = Cast<AExhibitCharacter>(OtherActor))
 	{
 		//ItemAscending();
 		GEngine->AddOnScreenDebugMessage(-1,5,FColor::Blue,FString::Printf(TEXT("角色触碰")));
-		
-	}
-	
-	
+	}*/
 }
 
 void AInteractableActorBase::OnSphereEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,

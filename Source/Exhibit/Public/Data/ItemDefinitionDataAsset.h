@@ -32,6 +32,14 @@ public:
 	UPROPERTY(EditAnywhere,Category="Item Data")
 	TSoftObjectPtr<UStaticMesh> ItemMesh;
 	
+	// 预览摄像机距离，默认80
+	UPROPERTY(EditAnywhere, Category = "Preview")
+	float PreviewCameraDistance = 80.f;
+
+	// 预览摄像机高度偏移，默认50
+	UPROPERTY(EditAnywhere, Category = "Preview")
+	float PreviewCameraHeight = 50.f;
+	
 	
 	virtual UItemDefinitionDataAsset* CreateItemCopy(UObject* NewOuter) const;
 	

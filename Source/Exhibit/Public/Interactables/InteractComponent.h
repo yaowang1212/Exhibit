@@ -32,13 +32,16 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Interact")
 	float TraceDistance = 300.f;
 	
+	UPROPERTY(EditAnywhere, Category = "debug")
+	bool bDebug = false;
+	
 	// 由角色的 Interact() 调用
 	void TryInteract();
 
 private:
 	// 缓存当前正在看的交互物体
 	// 用弱指针是因为不想影响物体的生命周期，物体被销毁时自动变空
-	TWeakObjectPtr<AInteractableActorBase> CurrentInteractable;
+	TWeakObjectPtr<AActor> CurrentInteractable;
 
 	// 缓存摄像机引用，BeginPlay 时找一次就够了，不用每帧都找
 	TWeakObjectPtr<UCameraComponent> OwnerCamera;
