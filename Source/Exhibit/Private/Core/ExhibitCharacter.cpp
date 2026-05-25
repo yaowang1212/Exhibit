@@ -4,8 +4,10 @@
 #include "Core/ExhibitCharacter.h"
 #include "Camera/CameraComponent.h"
 #include "InputAction.h"
-#include "Inventory/InventoryComponent.h"
+#include "ExibitGameInstance/AudioMusicSubsystem.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Interactables/InteractComponent.h"
+
 
 
 // Sets default values
@@ -19,7 +21,7 @@ AExhibitCharacter::AExhibitCharacter()
 	check(playCamera != nullptr);
 	
 	//附加到角色头部
-	playCamera->SetupAttachment(GetMesh());
+	playCamera->SetupAttachment(RootComponent);
     
 	// 摄像机跟随 Controller 旋转，而不是跟着 Mesh
 	playCamera->bUsePawnControlRotation = true;
@@ -29,13 +31,11 @@ AExhibitCharacter::AExhibitCharacter()
 	bUseControllerRotationRoll = false;
 	bUseControllerRotationYaw = true;
 	
-	//创建库存组件
-	InventoryComp = CreateDefaultSubobject<UInventoryComponent>("InventoryComp");
-	check(InventoryComp != nullptr);
-	
 	//创建交互组件
 	InteractComp = CreateDefaultSubobject<UInteractComponent>("InteractComp");
 	check(InteractComp != nullptr);
+	
+	GetCharacterMovement()->MaxWalkSpeed = 300.f;
 	
 	
 }
@@ -54,6 +54,12 @@ void AExhibitCharacter::BeginPlay()
 		{
 			Subsystem->AddMappingContext(DefaultContext,0);
 		}
+	}
+	
+	if (UAudioMusicSubsystem* Music =
+		GetGameInstance()->GetSubsystem<UAudioMusicSubsystem>())
+	{
+		Music->Play();
 	}
 	
 }

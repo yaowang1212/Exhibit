@@ -12,6 +12,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "UI/HUD/UI_HUDWidget.h"
 #include "Data/ItemDefinitionDataAsset.h"
+#include "UI/SettingsInterface/UI_SettingsWidget.h"
 
 
 void AExhibitPlayerController::ShowExhibitDetail(UItemDefinitionDataAsset* InData,AInteractableActorBase* Target)
@@ -123,11 +124,57 @@ void AExhibitPlayerController::SetupInputComponent()
 
 void AExhibitPlayerController::OnEscPressed()
 {
-	// 只有 UI 打开时 ESC 才关闭
+	// 展品UI开着，优先关展品UI
 	if (IsDetailOpen())
 	{
 		HideExhibitDetail();
+		return;
 	}
+
+	// 设置UI开着，关设置UI
+	if (IsSettingsOpen())
+	{
+		HideSettings();
+		return;
+	}
+
+	// 都没开，打开设置UI
+	ShowSettings();
+}
+
+void AExhibitPlayerController::ShowSettings()
+{
+	if (!SettingsWidget)
+	{
+		SettingsWidget = CreateWidget<UUI_SettingsWidget>(this, SettingsWidgetClass);
+	}
+
+	if (SettingsWidget)
+	{
+		SettingsWidget->AddToViewport();
+		bShowMouseCursor = true;
+
+		FInputModeGameAndUI InputMode;
+		InputMode.SetHideCursorDuringCapture(false);
+		SetInputMode(InputMode);
+	}
+}
+
+void AExhibitPlayerController::HideSettings()
+{
+	if (SettingsWidget)
+	{
+		SettingsWidget->RemoveFromParent();
+		bShowMouseCursor = false;
+
+		FInputModeGameOnly InputMode;
+		SetInputMode(InputMode);
+	}
+}
+
+bool AExhibitPlayerController::IsSettingsOpen() const
+{
+	return SettingsWidget && SettingsWidget->IsInViewport();
 }
 
 

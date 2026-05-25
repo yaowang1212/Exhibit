@@ -13,7 +13,6 @@
 class UInputMappingContext;
 class UInputAction;
 class UCameraComponent;
-class UInventoryComponent;
 class UInteractComponent;
 
 UCLASS()
@@ -57,9 +56,6 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly,Category="Play|Camera")
 	TObjectPtr<UCameraComponent> playCamera;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
-	TObjectPtr<UInventoryComponent> InventoryComp;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
 	TObjectPtr<UInteractComponent> InteractComp;

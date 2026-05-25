@@ -12,6 +12,7 @@ class UItemDefinitionDataAsset;
 class ASceneCapture2D;
 class UTextureRenderTarget2D;
 class UUI_HUDWidget;
+class UUI_SettingsWidget;
 
 /**
  * 
@@ -38,6 +39,21 @@ public:
 	UFUNCTION()
 	void OnEscPressed();
 	
+	// 函数
+	void ShowSettings();
+	void HideSettings();
+	bool IsSettingsOpen() const;
+	
+	// 函数
+	void MoveCaptureTo(AInteractableActorBase* Target);
+	
+	// 变量
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUI_SettingsWidget> SettingsWidgetClass;
+
+	UPROPERTY()
+	TObjectPtr<UUI_SettingsWidget> SettingsWidget;
+	
 	// 变量
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<ASceneCapture2D> ExhibitCaptureActor;
@@ -47,11 +63,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, Category = "UI")
 	TSubclassOf<UUI_HUDWidget> HUDWidgetClass;
+	
 	UPROPERTY()
 	TObjectPtr<UUI_HUDWidget> HUDWidget;
-
-	// 函数
-	void MoveCaptureTo(AInteractableActorBase* Target);
 
 protected:
 	// 在编辑器里指定 WBP 蓝图类
