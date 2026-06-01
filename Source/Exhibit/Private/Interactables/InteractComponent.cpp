@@ -7,6 +7,8 @@
 #include "GameFramework/Actor.h"
 #include "DrawDebugHelpers.h"
 #include "Core/ExhibitPlayerController.h"
+#include "Data/ItemDefinitionDataAsset.h"
+#include "ExibitGameInstance/AudioSFXSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values for this component's properties
@@ -70,6 +72,14 @@ void UInteractComponent::TryInteract()
 		AInteractableActorBase* Interactable = Cast<AInteractableActorBase>(CurrentInteractable.Get());
 		if (Interactable && Interactable->ReferenceItem)
 		{
+			// 播放交互音效
+			UAudioSFXSubsystem* SFXSys = UGameplayStatics::GetGameInstance(GetWorld())
+				->GetSubsystem<UAudioSFXSubsystem>();
+			if (SFXSys)
+			{
+				SFXSys->PlayInteractSound(Interactable->GetActorLocation());
+			}
+			
 			PC->ShowExhibitDetail(Interactable->ReferenceItem, Interactable);
 		}
 	}

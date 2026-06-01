@@ -10,7 +10,7 @@ public class Exhibit : ModuleRules
 	
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "Slate" ,"SlateCore", "UMG","Kismet" });
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "AnimGraphRuntime"});
+		PrivateDependencyModuleNames.AddRange(new string[] { "AnimGraphRuntime","ApplicationCore"});
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

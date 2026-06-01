@@ -13,8 +13,11 @@ UCLASS()
 class EXHIBIT_API AExhibitGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
+	
 public:
+	
 	AExhibitGameMode();
 	
 	virtual void BeginPlay() override;
+	
 };

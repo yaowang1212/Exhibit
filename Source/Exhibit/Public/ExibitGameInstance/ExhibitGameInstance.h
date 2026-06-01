@@ -4,9 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "UI/HUD/UI_HUDWidget.h"
+#include "UI/UI_ExhibitDetailWidget.h"
+#include "UI/SettingsInterface/UI_SettingsWidget.h"
 #include "ExhibitGameInstance.generated.h"
 
 class USoundBase;
+class USoundConfigDataAsset;
 
 /**
  * 
@@ -21,7 +25,25 @@ public:
 	
 	virtual void OnStart() override;
 	
+	// 记录当前窗口模式
+	UPROPERTY()
+	TEnumAsByte<EWindowMode::Type> SavedWindowMode = EWindowMode::Windowed;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "UISubSystem | UI")
+	TSubclassOf<UUI_HUDWidget> HUDWidgetClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "UISubSystem | UI")
+	TSubclassOf<UUI_ExhibitDetailWidget> ExhibitDetailWidgetClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "UISubSystem | UI")
+	TSubclassOf<UUI_SettingsWidget> SettingsWidgetClass;
+	
 protected:
-	UPROPERTY(EditDefaultsOnly, Category = "Music")
+	
+	UPROPERTY(EditDefaultsOnly, Category = "MusicSubSystem | Music")
 	TArray<TSoftObjectPtr<USoundBase>> MusicPlaylist;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "AudioSubsystem | Audio")
+	TObjectPtr<USoundConfigDataAsset> SoundConfig;
+	
 };

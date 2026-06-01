@@ -8,6 +8,7 @@
 #include "ExibitGameInstance/AudioMusicSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/TextBlock.h"
+#include "ExibitGameInstance/AudioSFXSubsystem.h"
 
 
 void UUI_AudioSettings::NativeConstruct()
@@ -36,12 +37,50 @@ void UUI_AudioSettings::NativeConstruct()
 			}
 		}
 
-		MusicVolumeSlider->OnValueChanged.AddDynamic(this, &UUI_AudioSettings::OnMusicVolumeChanged);
+		MusicVolumeSlider->OnValueChanged.AddUniqueDynamic(this, &UUI_AudioSettings::OnMusicVolumeChanged);
 	}
 	
-	Next->OnClicked.AddDynamic(this, &UUI_AudioSettings::OnClickNext);
-	Previous->OnClicked.AddDynamic(this, &UUI_AudioSettings::OnClickPrevious);
-	Pause->OnClicked.AddDynamic(this, &UUI_AudioSettings::OnClickPause);
+	// 拿到音效子系统
+	SFXSubsystem = GI->GetSubsystem<UAudioSFXSubsystem>();
+
+	if (SFXVolumeSlider)
+	{
+		if (SFXSubsystem)
+		{
+			float CurrentVolume = SFXSubsystem->GetVolume();
+			SFXVolumeSlider->SetValue(CurrentVolume);
+
+			if (SFXVolumeText)
+			{
+				int32 Percent = FMath::RoundToInt(CurrentVolume * 100.f);
+				SFXVolumeText->SetText(FText::FromString(
+					FString::Printf(TEXT("%d%%"), Percent)));
+			}
+		}
+		SFXVolumeSlider->OnValueChanged.AddUniqueDynamic(
+			this, &UUI_AudioSettings::OnSFXVolumeChanged);
+	}
+	
+	
+	
+	if (Next) Next->OnClicked.AddUniqueDynamic(this, &UUI_AudioSettings::OnClickNext);
+	if (Previous) Previous->OnClicked.AddUniqueDynamic(this, &UUI_AudioSettings::OnClickPrevious);
+	if (Pause) Pause->OnClicked.AddUniqueDynamic(this, &UUI_AudioSettings::OnClickPause);
+}
+
+void UUI_AudioSettings::OnSFXVolumeChanged(float Value)
+{
+	if (SFXSubsystem)
+	{
+		SFXSubsystem->SetVolume(Value);
+	}
+
+	if (SFXVolumeText)
+	{
+		int32 Percent = FMath::RoundToInt(Value * 100.f);
+		SFXVolumeText->SetText(FText::FromString(
+			FString::Printf(TEXT("%d%%"), Percent)));
+	}
 }
 
 void UUI_AudioSettings::OnClickNext()

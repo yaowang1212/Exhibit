@@ -31,6 +31,8 @@ protected:
 	UFUNCTION()
 	void ToggleQuit();
 	
+	void PlayClickedSound();
+	
 	void SetWidgetSwitcher(int32 Index);
 	
 public:

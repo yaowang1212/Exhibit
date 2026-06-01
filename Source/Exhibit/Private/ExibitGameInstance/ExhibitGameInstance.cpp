@@ -3,6 +3,8 @@
 
 #include "ExibitGameInstance/ExhibitGameInstance.h"
 #include "ExibitGameInstance/AudioMusicSubsystem.h"
+#include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
 
 void UExhibitGameInstance::Init()
 {
@@ -23,5 +25,20 @@ void UExhibitGameInstance::OnStart()
 	if (MusicSys)
 	{
 		MusicSys->Play();
+	}
+	
+	// 把配置资产传给音效子系统
+	UAudioSFXSubsystem* SFXSys = GetSubsystem<UAudioSFXSubsystem>();
+	if (SFXSys && SoundConfig)
+	{
+		SFXSys->SetSoundConfig(SoundConfig);
+	}
+	
+	UUIManagerSubsystem* UIMgr = GetSubsystem<UUIManagerSubsystem>();
+	if (UIMgr)
+	{
+		UIMgr->HUDWidgetClass = HUDWidgetClass;
+		UIMgr->ExhibitDetailWidgetClass = ExhibitDetailWidgetClass;
+		UIMgr->SettingsWidgetClass = SettingsWidgetClass;
 	}
 }

@@ -6,6 +6,7 @@
 #include "Blueprint/UserWidget.h"
 #include "UI_AudioSettings.generated.h"
 
+class UAudioSFXSubsystem;
 class USlider;
 class UTextBlock;
 class UButton;
@@ -21,6 +22,20 @@ class EXHIBIT_API UUI_AudioSettings : public UUserWidget
 	
 protected:
 	virtual void NativeConstruct() override;
+	
+	// 变量
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<USlider> SFXVolumeSlider;
+
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UTextBlock> SFXVolumeText;
+
+	// 函数
+	UFUNCTION()
+	void OnSFXVolumeChanged(float Value);
+	// 缓存
+	UPROPERTY()
+	TObjectPtr<UAudioSFXSubsystem> SFXSubsystem;
 	
 	UFUNCTION()
 	void OnClickNext();

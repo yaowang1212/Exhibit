@@ -8,8 +8,9 @@
 #include "Components/Image.h"
 #include "Styling/SlateBrush.h"
 
+
 void UUI_ExhibitDetailWidget::SetExhibitData(UItemDefinitionDataAsset* InData)
-{
+{ 
 	if (!InData) return;
 	CurrentData = InData;
 	// 后面细化 UI 时在这里填充各个控件的内容

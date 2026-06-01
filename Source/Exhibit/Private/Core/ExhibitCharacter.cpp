@@ -4,7 +4,6 @@
 #include "Core/ExhibitCharacter.h"
 #include "Camera/CameraComponent.h"
 #include "InputAction.h"
-#include "ExibitGameInstance/AudioMusicSubsystem.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interactables/InteractComponent.h"
 
@@ -56,12 +55,6 @@ void AExhibitCharacter::BeginPlay()
 		}
 	}
 	
-	if (UAudioMusicSubsystem* Music =
-		GetGameInstance()->GetSubsystem<UAudioMusicSubsystem>())
-	{
-		Music->Play();
-	}
-	
 }
 
 // Called every frame
@@ -108,11 +101,6 @@ void AExhibitCharacter::Look(const FInputActionValue& value)
 
 void AExhibitCharacter::Interact()
 {
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1,5,FColor::Blue,FString::Printf(TEXT("交互键触发")));
-	}
-	
 	if (InteractComp)
 	{
 		InteractComp->TryInteract();

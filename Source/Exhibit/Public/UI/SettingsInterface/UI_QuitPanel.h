@@ -24,7 +24,7 @@ public:
 	UFUNCTION()
 	void QUIT_Clicked();
 	
-	UPROPERTY()
+	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> QUIT;
 	
 };

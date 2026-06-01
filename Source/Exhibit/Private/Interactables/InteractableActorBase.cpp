@@ -5,7 +5,6 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/WidgetComponent.h"
-#include "Core/ExhibitCharacter.h"
 #include "Data/ItemData.h"
 #include "Data/ItemDefinitionDataAsset.h"
 #include "UI/UI_ExhibitNameWidget.h"
@@ -162,6 +161,7 @@ void AInteractableActorBase::ShowWidget_Implementation()
 			NameWidget->SetExhibitName(ReferenceItem->Name);
 		}
 	}
+	
 }
 
 void AInteractableActorBase::HideWidget_Implementation()
