@@ -28,6 +28,7 @@ class EXHIBIT_API UGameFlowSubsystem : public UGameInstanceSubsystem
 	GENERATED_BODY()
 public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
 
 	// GameMode::BeginPlay 调用这个启动流程
 	void StartFlow();
@@ -52,4 +53,12 @@ private:
 	void HandleLevelLoaded();
 
 	EGameFlowState CurrentState = EGameFlowState::None;
+
+	// 最小加载时间（秒）
+	static constexpr float MinLoadingDuration = 1.5f;
+	double LoadingStartTime = 0.0;
+	bool bLevelReady = false;
+	FTSTicker::FDelegateHandle DelayedTickHandle;
+
+	bool DelayedTransitionToPlaying(float DeltaTime);
 };

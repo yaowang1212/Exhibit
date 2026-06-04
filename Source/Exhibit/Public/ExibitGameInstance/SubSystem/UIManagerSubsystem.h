@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
+#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
 #include "UIManagerSubsystem.generated.h"
 
 class UUI_HUDWidget;
@@ -11,6 +12,8 @@ class UUI_ExhibitDetailWidget;
 class UUI_SettingsWidget;
 class UItemDefinitionDataAsset;
 class AInteractableActorBase;
+class UUI_MainMenu;
+class UUI_Loading;
 /**
  * 
  */
@@ -29,7 +32,18 @@ public:
 	void ShowExhibitDetail(UItemDefinitionDataAsset* InData, AInteractableActorBase* Target);
 	void HideExhibitDetail();
 	bool IsDetailOpen() const;
-
+	
+	UFUNCTION()
+	void OnLoadingProgressUpdated(float Percent);
+	
+	UFUNCTION()
+	void OnGameStateChanged(EGameFlowState NewState);
+	void StartListening();
+	void ShowMainMenu();
+	void HideMainMenu();
+	void ShowLoadingUI();
+	void HideLoadingUI();
+	
 	// 设置界面
 	void ShowSettings();
 	void HideSettings();
@@ -42,9 +56,21 @@ public:
 	TSubclassOf<UUI_HUDWidget> HUDWidgetClass;
 	TSubclassOf<UUI_ExhibitDetailWidget> ExhibitDetailWidgetClass;
 	TSubclassOf<UUI_SettingsWidget> SettingsWidgetClass;
+	
+	// Widget 类
+	TSubclassOf<UUI_MainMenu> MainMenuWidgetClass;
+	TSubclassOf<UUI_Loading> LoadingWidgetClass;
 
 private:
 	APlayerController* GetPC() const;
+	void RestoreInputMode();
+
+	// Widget 实例
+	UPROPERTY()
+	TObjectPtr<UUI_MainMenu> MainMenuWidget;
+	UPROPERTY()
+	TObjectPtr<UUI_Loading> LoadingWidget;
+
 
 	UPROPERTY()
 	TObjectPtr<UUI_HUDWidget> HUDWidget;

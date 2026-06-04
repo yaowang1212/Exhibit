@@ -11,6 +11,8 @@
 
 class USoundBase;
 class USoundConfigDataAsset;
+class UUI_MainMenu;
+class UUI_Loading;
 
 /**
  * 
@@ -37,6 +39,12 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, Category = "UISubSystem | UI")
 	TSubclassOf<UUI_SettingsWidget> SettingsWidgetClass;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "UI")
+	TSubclassOf<UUI_MainMenu> MainMenuWidgetClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "UI")
+	TSubclassOf<UUI_Loading> LoadingWidgetClass;
 	
 protected:
 	

@@ -77,6 +77,35 @@ float ULevelTransitionSubsystem::GetLoadingProgress() const
     return 50.f;
 }
 
+void ULevelTransitionSubsystem::StartListening()
+{
+    UGameFlowSubsystem* FlowSys = GetGameInstance()->GetSubsystem<UGameFlowSubsystem>();
+    if (FlowSys)
+    {
+        FlowSys->OnStateChanged.AddDynamic(
+            this, &ULevelTransitionSubsystem::OnGameStateChanged);
+    }
+}
+
+void ULevelTransitionSubsystem::OnGameStateChanged(EGameFlowState NewState)
+{
+    UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] LevelTransition::OnGameStateChanged: 状态=%d"), (int32)NewState);
+
+    switch (NewState)
+    {
+    case EGameFlowState::MainMenu:
+        UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] LevelTransition: 加载主菜单关卡 L_MainMenu"));
+        LoadLevel(MainMenuLevelName);
+        break;
+    case EGameFlowState::Loading:
+        LoadLevel(MuseumLevelName);
+        UnloadLevel(MainMenuLevelName);
+        break;
+    default:
+        break;
+    }
+}
+
 void ULevelTransitionSubsystem::RegisterTick()
 {
     if (TickHandle.IsValid()) return;

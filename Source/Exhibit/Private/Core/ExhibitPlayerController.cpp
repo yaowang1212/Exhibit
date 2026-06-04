@@ -15,14 +15,9 @@ AExhibitPlayerController::AExhibitPlayerController()
 void AExhibitPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
-	
-	UGameInstance* GI = UGameplayStatics::GetGameInstance(GetWorld());
-	if (GI)
-	{
-		UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
-		if (UIMgr) UIMgr->ShowHUD();
-	}
-	
+	UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] PlayerController::BeginPlay()"));
+
+	// HUD 由状态机驱动，不再无条件创建
 }
 
 void AExhibitPlayerController::ShowExhibitDetail(UItemDefinitionDataAsset* InData,AInteractableActorBase* Target)

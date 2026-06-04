@@ -25,6 +25,17 @@ protected:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> QuitButton;
+
+	UFUNCTION()
+	void OnStartClicked();
+
+	UFUNCTION()
+	void OnSettingsClicked();
+
+	UFUNCTION()
+	void OnQuitClicked();
+
+public:
 	
 	
 };

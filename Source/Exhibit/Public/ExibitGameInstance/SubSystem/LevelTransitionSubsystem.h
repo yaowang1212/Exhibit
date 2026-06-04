@@ -18,6 +18,7 @@ class EXHIBIT_API ULevelTransitionSubsystem : public UGameInstanceSubsystem
 	GENERATED_BODY()
 	
 public:
+	
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 
@@ -29,6 +30,11 @@ public:
 
 	// 获取当前加载进度
 	float GetLoadingProgress() const;
+	
+	void StartListening();
+
+	UFUNCTION()
+	void OnGameStateChanged(EGameFlowState NewState);
 
 	// 进度更新广播（UIManager 监听）
 	UPROPERTY()
@@ -40,6 +46,10 @@ private:
 	void UnregisterTick();
 	bool OnTick(float DeltaTime);
 
+	// 关卡名配置
+	FName MainMenuLevelName = TEXT("L_MainMenu");
+	FName MuseumLevelName = TEXT("L_Museum");
+	
 	FName CurrentLoadingLevel;
 	bool bIsLoading = false;
 

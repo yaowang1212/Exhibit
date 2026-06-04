@@ -2,15 +2,33 @@
 
 
 #include "ExibitGameInstance/ExhibitGameInstance.h"
+#include "Data/SoundConfigDataAsset.h"
 #include "ExibitGameInstance/AudioMusicSubsystem.h"
 #include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "ExibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
 #include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "UI/LoadingUI/UI_Loading.h"
+#include "UI/MainMenu/UI_MainMenu.h"
 
 void UExhibitGameInstance::Init()
 {
 	Super::Init();
-	// 只设置播放列表，不播放
+	UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] GameInstance::Init() 开始"));
+
+	// 检查所有子系统是否存在
 	UAudioMusicSubsystem* MusicSys = GetSubsystem<UAudioMusicSubsystem>();
+	UAudioSFXSubsystem* SFXSys = GetSubsystem<UAudioSFXSubsystem>();
+	UUIManagerSubsystem* UIMgr = GetSubsystem<UUIManagerSubsystem>();
+	UGameFlowSubsystem* FlowSys = GetSubsystem<UGameFlowSubsystem>();
+	ULevelTransitionSubsystem* LevelSys = GetSubsystem<ULevelTransitionSubsystem>();
+
+	UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] 子系统检查: MusicSys=%s, SFXSys=%s, UIMgr=%s, FlowSys=%s, LevelSys=%s"),
+		MusicSys ? TEXT("OK") : TEXT("NULL"),
+		SFXSys ? TEXT("OK") : TEXT("NULL"),
+		UIMgr ? TEXT("OK") : TEXT("NULL"),
+		FlowSys ? TEXT("OK") : TEXT("NULL"),
+		LevelSys ? TEXT("OK") : TEXT("NULL"));
+
 	if (MusicSys)
 	{
 		MusicSys->SetPlaylist(MusicPlaylist);
@@ -20,25 +38,47 @@ void UExhibitGameInstance::Init()
 void UExhibitGameInstance::OnStart()
 {
 	Super::OnStart();
-	// OnStart 时 World 已经准备好了，可以安全播放
+	UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] GameInstance::OnStart() — World=%s"),
+		GetWorld() ? TEXT("OK") : TEXT("NULL"));
+
+	// 检查声音配置资产
+	UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] OnStart: SoundConfig=%s, MusicPlaylist.Num()=%d"),
+		SoundConfig ? *SoundConfig->GetName() : TEXT("NULL"),
+		MusicPlaylist.Num());
+
+	// 检查传给 UIManager 的 Widget 类
+	UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] OnStart: 检查Widget类 — HUD=%s, Detail=%s, Settings=%s, MainMenu=%s, Loading=%s"),
+		HUDWidgetClass ? *HUDWidgetClass->GetName() : TEXT("NULL"),
+		ExhibitDetailWidgetClass ? *ExhibitDetailWidgetClass->GetName() : TEXT("NULL"),
+		SettingsWidgetClass ? *SettingsWidgetClass->GetName() : TEXT("NULL"),
+		MainMenuWidgetClass ? *MainMenuWidgetClass->GetName() : TEXT("NULL"),
+		LoadingWidgetClass ? *LoadingWidgetClass->GetName() : TEXT("NULL"));
+
 	UAudioMusicSubsystem* MusicSys = GetSubsystem<UAudioMusicSubsystem>();
 	if (MusicSys)
 	{
 		MusicSys->Play();
 	}
-	
+
 	// 把配置资产传给音效子系统
 	UAudioSFXSubsystem* SFXSys = GetSubsystem<UAudioSFXSubsystem>();
 	if (SFXSys && SoundConfig)
 	{
 		SFXSys->SetSoundConfig(SoundConfig);
 	}
-	
+
 	UUIManagerSubsystem* UIMgr = GetSubsystem<UUIManagerSubsystem>();
 	if (UIMgr)
 	{
 		UIMgr->HUDWidgetClass = HUDWidgetClass;
 		UIMgr->ExhibitDetailWidgetClass = ExhibitDetailWidgetClass;
 		UIMgr->SettingsWidgetClass = SettingsWidgetClass;
+		UIMgr->MainMenuWidgetClass = MainMenuWidgetClass;
+		UIMgr->LoadingWidgetClass = LoadingWidgetClass;
+		UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] OnStart: Widget类已传递给UIManagerSubsystem"));
+	}
+	else
+	{
+		UE_LOG(LogTemp, Error, TEXT("[=== 启动链路 ===] OnStart: UIManagerSubsystem 为 NULL！"));
 	}
 }

@@ -3,9 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "ExhibitCharacter.h"
 #include "GameFramework/GameModeBase.h"
+#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
 #include "ExhibitGameMode.generated.h"
 
+class AExhibitCharacter;
 /**
  * 
  */
@@ -19,5 +22,17 @@ public:
 	AExhibitGameMode();
 	
 	virtual void BeginPlay() override;
+	
+public:
+	
+	// 函数
+	void StartListening();
+
+	UFUNCTION()
+	void OnGameStateChanged(EGameFlowState NewState);
+
+	// 角色和控制器类
+	UPROPERTY(EditAnywhere, Category = "Gameplay")
+	TSubclassOf<AExhibitCharacter> ExhibitCharacterClass;
 	
 };
