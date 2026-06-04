@@ -20,6 +20,7 @@ void UUI_AudioSettings::NativeConstruct()
 	if (GI)
 	{
 		MusicSubsystem = GI->GetSubsystem<UAudioMusicSubsystem>();
+		SFXSubsystem = GI->GetSubsystem<UAudioSFXSubsystem>();
 	}
 
 	if (MusicVolumeSlider)
@@ -28,8 +29,7 @@ void UUI_AudioSettings::NativeConstruct()
 		{
 			float CurrentVolume = MusicSubsystem->GetVolume();
 			MusicVolumeSlider->SetValue(CurrentVolume);
-            
-			// 初始化时也同步文字
+
 			if (MusicVolumeText)
 			{
 				int32 Percent = FMath::RoundToInt(CurrentVolume * 100.f);
@@ -39,9 +39,6 @@ void UUI_AudioSettings::NativeConstruct()
 
 		MusicVolumeSlider->OnValueChanged.AddUniqueDynamic(this, &UUI_AudioSettings::OnMusicVolumeChanged);
 	}
-	
-	// 拿到音效子系统
-	SFXSubsystem = GI->GetSubsystem<UAudioSFXSubsystem>();
 
 	if (SFXVolumeSlider)
 	{
@@ -85,17 +82,17 @@ void UUI_AudioSettings::OnSFXVolumeChanged(float Value)
 
 void UUI_AudioSettings::OnClickNext()
 {
-	MusicSubsystem->NextTrack();
+	if (MusicSubsystem) MusicSubsystem->NextTrack();
 }
 
 void UUI_AudioSettings::OnClickPrevious()
 {
-	MusicSubsystem->PreviousTrack();
+	if (MusicSubsystem) MusicSubsystem->PreviousTrack();
 }
 
 void UUI_AudioSettings::OnClickPause()
 {
-	MusicSubsystem->Pause();
+	if (MusicSubsystem) MusicSubsystem->Pause();
 }
 
 

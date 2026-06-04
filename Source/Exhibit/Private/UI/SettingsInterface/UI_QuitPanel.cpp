@@ -10,7 +10,7 @@ void UUI_QuitPanel::NativeConstruct()
 {
 	Super::NativeConstruct();
 	
-	QUIT->OnClicked.AddUniqueDynamic(this,&UUI_QuitPanel::QUIT_Clicked);
+	if (QUIT) QUIT->OnClicked.AddUniqueDynamic(this, &UUI_QuitPanel::QUIT_Clicked);
 }
 
 void UUI_QuitPanel::QUIT_Clicked()

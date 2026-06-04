@@ -11,12 +11,12 @@
 void UUI_SettingsWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-	CurrentIndex = 0 ;
-	
-	ToggleSoundButton->OnClicked.AddUniqueDynamic(this,&UUI_SettingsWidget::ToggleSound);
-	ToggleControlButton->OnClicked.AddUniqueDynamic(this,&UUI_SettingsWidget::ToggleControl);
-	ToggleVideoButton->OnClicked.AddUniqueDynamic(this,&UUI_SettingsWidget::ToggleVideo);
-	ToggleQuitButton->OnClicked.AddUniqueDynamic(this,&UUI_SettingsWidget::ToggleQuit);
+	CurrentIndex = 0;
+
+	if (ToggleSoundButton) ToggleSoundButton->OnClicked.AddUniqueDynamic(this, &UUI_SettingsWidget::ToggleSound);
+	if (ToggleControlButton) ToggleControlButton->OnClicked.AddUniqueDynamic(this, &UUI_SettingsWidget::ToggleControl);
+	if (ToggleVideoButton) ToggleVideoButton->OnClicked.AddUniqueDynamic(this, &UUI_SettingsWidget::ToggleVideo);
+	if (ToggleQuitButton) ToggleQuitButton->OnClicked.AddUniqueDynamic(this, &UUI_SettingsWidget::ToggleQuit);
 }
 
 void UUI_SettingsWidget::ToggleSound()
@@ -49,12 +49,14 @@ void UUI_SettingsWidget::ToggleQuit()
 
 void UUI_SettingsWidget::PlayClickedSound()
 {
-	UAudioSFXSubsystem* SFXSys = UGameplayStatics::GetGameInstance(GetWorld())
-		->GetSubsystem<UAudioSFXSubsystem>();
+	UGameInstance* GI = UGameplayStatics::GetGameInstance(GetWorld());
+	if (!GI) return;
+
+	UAudioSFXSubsystem* SFXSys = GI->GetSubsystem<UAudioSFXSubsystem>();
 	if (SFXSys) SFXSys->PlayUIClick();
 }
 
 void UUI_SettingsWidget::SetWidgetSwitcher(int32 Index)
 {
-	ToggleWidgetSwitcher->SetActiveWidgetIndex(Index);
+	if (ToggleWidgetSwitcher) ToggleWidgetSwitcher->SetActiveWidgetIndex(Index);
 }

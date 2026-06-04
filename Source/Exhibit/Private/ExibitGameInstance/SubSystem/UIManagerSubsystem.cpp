@@ -279,7 +279,15 @@ void UUIManagerSubsystem::RestoreInputMode()
     APlayerController* PC = GetPC();
     if (!PC) return;
 
-    UGameFlowSubsystem* FlowSys = GetGameInstance()->GetSubsystem<UGameFlowSubsystem>();
+    UGameInstance* GI = GetGameInstance();
+    if (!GI)
+    {
+        PC->bShowMouseCursor = false;
+        PC->SetInputMode(FInputModeGameOnly());
+        return;
+    }
+
+    UGameFlowSubsystem* FlowSys = GI->GetSubsystem<UGameFlowSubsystem>();
     if (!FlowSys)
     {
         PC->bShowMouseCursor = false;
