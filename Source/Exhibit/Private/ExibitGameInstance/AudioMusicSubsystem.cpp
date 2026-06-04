@@ -2,6 +2,7 @@
 
 
 #include "ExibitGameInstance/AudioMusicSubsystem.h"
+#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
 #include "Components/AudioComponent.h"
 #include "Sound/SoundBase.h"
 #include "Kismet/GameplayStatics.h"
@@ -24,8 +25,85 @@ void UAudioMusicSubsystem::Deinitialize()
 
 void UAudioMusicSubsystem::SetPlaylist(const TArray<TSoftObjectPtr<USoundBase>>& InPlaylist)
 {
+	GamePlaylist = InPlaylist;
 	Playlist = InPlaylist;
 	CurrentIndex = 0;
+}
+
+void UAudioMusicSubsystem::SetMainMenuPlaylist(const TArray<TSoftObjectPtr<USoundBase>>& InPlaylist)
+{
+	MainMenuPlaylist = InPlaylist;
+}
+
+void UAudioMusicSubsystem::SwitchToMainMenuMusic()
+{
+	if (MainMenuPlaylist.Num() == 0) return;
+
+	Playlist = MainMenuPlaylist;
+	CurrentIndex = 0;
+
+	if (AudioComponent)
+	{
+		AudioComponent->Stop();
+	}
+
+	PlayCurrentTrack();
+}
+
+void UAudioMusicSubsystem::SwitchToGameMusic()
+{
+	if (GamePlaylist.Num() == 0) return;
+
+	Playlist = GamePlaylist;
+	CurrentIndex = 0;
+
+	if (AudioComponent)
+	{
+		AudioComponent->Stop();
+	}
+
+	PlayCurrentTrack();
+}
+
+void UAudioMusicSubsystem::StartListening()
+{
+	UGameFlowSubsystem* FlowSys = GetGameInstance()->GetSubsystem<UGameFlowSubsystem>();
+	if (FlowSys)
+	{
+		FlowSys->OnStateChanged.AddDynamic(this, &UAudioMusicSubsystem::OnGameStateChanged);
+	}
+}
+
+void UAudioMusicSubsystem::OnGameStateChanged(EGameFlowState NewState)
+{
+	switch (NewState)
+	{
+	case EGameFlowState::MainMenu:
+		if (MainMenuPlaylist.Num() > 0)
+		{
+			SwitchToMainMenuMusic();
+		}
+		else if (GamePlaylist.Num() > 0)
+		{
+			// 没有主菜单列表时用游戏列表作为备用
+			Playlist = GamePlaylist;
+			CurrentIndex = 0;
+			PlayCurrentTrack();
+		}
+		break;
+	case EGameFlowState::Loading:
+		// 进入加载界面，停止当前音乐避免与游戏音乐串音
+		if (AudioComponent)
+		{
+			AudioComponent->Stop();
+		}
+		break;
+	case EGameFlowState::Playing:
+		SwitchToGameMusic();
+		break;
+	default:
+		break;
+	}
 }
 
 void UAudioMusicSubsystem::Play()

@@ -1,35 +1,23 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "Core/Component/InspectSystemComp.h"
 #include "Core/ExhibitCharacter.h"
 #include "Engine/SceneCapture2D.h"
 #include "Components/SceneCaptureComponent2D.h"
+#include "Engine/TextureRenderTarget2D.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interactables/InteractableActorBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Data/ItemDefinitionDataAsset.h"
 
-
-// Sets default values for this component's properties
 UInspectSystemComp::UInspectSystemComp()
 {
-	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
-	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
-
-	// ...
+	PrimaryComponentTick.bCanEverTick = false;
 }
 
-
-// Called when the game starts
 void UInspectSystemComp::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// ...
-	// 找 SceneCapture2D
 	TArray<AActor*> FoundActors;
 	UGameplayStatics::GetAllActorsOfClass(
 		GetWorld(), ASceneCapture2D::StaticClass(), FoundActors);
@@ -38,7 +26,6 @@ void UInspectSystemComp::BeginPlay()
 		CaptureActor = Cast<ASceneCapture2D>(FoundActors[0]);
 		UE_LOG(LogTemp, Warning, TEXT("InspectSystem: 找到 SceneCapture2D"));
 	}
-	
 }
 
 void UInspectSystemComp::BeginInspect(AInteractableActorBase* Target)
@@ -50,7 +37,6 @@ void UInspectSystemComp::BeginInspect(AInteractableActorBase* Target)
 	DisableMovement();
 	StartCapture(Target);
 
-	// 禁用视角旋转
 	APlayerController* PC = Cast<APlayerController>(GetOwner());
 	if (PC)
 	{
@@ -63,7 +49,6 @@ void UInspectSystemComp::BeginInspect(AInteractableActorBase* Target)
 		UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
 		if (UIMgr) UIMgr->ShowExhibitDetail(Target->ReferenceItem, Target);
 	}
-	
 }
 
 void UInspectSystemComp::EndInspect()
@@ -75,7 +60,6 @@ void UInspectSystemComp::EndInspect()
 	EnableMovement();
 	StopCapture();
 
-	// 恢复视角旋转
 	APlayerController* PC = Cast<APlayerController>(GetOwner());
 	if (PC)
 	{
@@ -112,10 +96,12 @@ void UInspectSystemComp::EnableMovement()
 	}
 }
 
-void UInspectSystemComp::MoveCaptureTo(AInteractableActorBase* Target)
+void UInspectSystemComp::StartCapture(AInteractableActorBase* Target)
 {
-	if (!CaptureActor || !Target || !Target->ReferenceItem) return;
+	EnsureCaptureActor();
+	if (!CaptureActor || !Target) return;
 
+	// 1. 计算相机初始位置
 	FVector ExhibitLocation = Target->GetActorLocation();
 	FVector ExhibitForward = Target->GetActorForwardVector();
 
@@ -127,22 +113,49 @@ void UInspectSystemComp::MoveCaptureTo(AInteractableActorBase* Target)
 	FRotator CaptureRotation = (ExhibitLocation - CaptureLocation).Rotation();
 
 	CaptureActor->SetActorLocationAndRotation(CaptureLocation, CaptureRotation);
-}
 
-void UInspectSystemComp::StartCapture(AInteractableActorBase* Target)
-{
-	if (!CaptureActor || !Target) return;
+	// 2. 存储轨道参数
+	OrbitCenter = ExhibitLocation;
+	FVector Offset = CaptureLocation - OrbitCenter;
+	OrbitDistance = Offset.Size();
+	FVector Dir = Offset.GetSafeNormal();
+	OrbitYaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
+	OrbitPitch = FMath::RadiansToDegrees(FMath::Asin(Dir.Z / FMath::Max(OrbitDistance, 1.f)));
 
-	MoveCaptureTo(Target);
-
+	// 3. 配置 SceneCaptureComponent
+	//     使用关卡中已设置的 TextureTarget（在蓝图中配置参数），
+	//     只在没有设置时兜底创建
 	USceneCaptureComponent2D* Comp = CaptureActor->GetCaptureComponent2D();
 	if (Comp)
 	{
+		if (Comp->TextureTarget)
+		{
+			PreviewRenderTarget = Cast<UTextureRenderTarget2D>(Comp->TextureTarget);
+		}
+		else
+		{
+			PreviewRenderTarget = NewObject<UTextureRenderTarget2D>(GetTransientPackage());
+			PreviewRenderTarget->InitAutoFormat(512, 512);
+			Comp->TextureTarget = PreviewRenderTarget;
+		}
+
 		Comp->PrimitiveRenderMode = ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;
 		Comp->ShowOnlyActors.Empty();
 		Comp->ShowOnlyActors.Add(Target);
 		Comp->bAlwaysPersistRenderingState = true;
 		Comp->bCaptureEveryFrame = true;
+		Comp->FOVAngle = 30.f;
+
+		Comp->ShowFlags.SetLighting(true);
+		Comp->ShowFlags.SetSkyLighting(true);
+		Comp->ShowFlags.SetBloom(false);
+		Comp->ShowFlags.SetMotionBlur(false);
+		Comp->ShowFlags.SetLensFlares(false);
+		Comp->ShowFlags.SetDepthOfField(false);
+
+		FPostProcessSettings& PPS = Comp->PostProcessSettings;
+		PPS.bOverride_IndirectLightingIntensity = true;
+		PPS.IndirectLightingIntensity = 5.0f;
 	}
 }
 
@@ -154,3 +167,52 @@ void UInspectSystemComp::StopCapture()
 	if (Comp) Comp->bCaptureEveryFrame = false;
 }
 
+void UInspectSystemComp::EnsureCaptureActor()
+{
+	if (CaptureActor) return;
+
+	TArray<AActor*> FoundActors;
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(), ASceneCapture2D::StaticClass(), FoundActors);
+	if (FoundActors.Num() > 0)
+	{
+		CaptureActor = Cast<ASceneCapture2D>(FoundActors[0]);
+		UE_LOG(LogTemp, Warning, TEXT("InspectSystem: 延迟查找到 SceneCapture2D"));
+	}
+}
+
+void UInspectSystemComp::RotateCamera(float DeltaYaw, float DeltaPitch)
+{
+	if (!bIsInspecting || !CaptureActor) return;
+
+	OrbitYaw += DeltaYaw;
+	OrbitPitch = FMath::Clamp(OrbitPitch + DeltaPitch, -80.f, 80.f);
+
+	UpdateOrbitCamera();
+}
+
+void UInspectSystemComp::ZoomCamera(float DeltaWheel)
+{
+	if (!bIsInspecting || !CaptureActor) return;
+
+	OrbitDistance -= DeltaWheel * ZoomSpeed;
+	OrbitDistance = FMath::Clamp(OrbitDistance, MinZoomDistance, MaxZoomDistance);
+
+	UpdateOrbitCamera();
+}
+
+void UInspectSystemComp::UpdateOrbitCamera()
+{
+	float YawRad = FMath::DegreesToRadians(OrbitYaw);
+	float PitchRad = FMath::DegreesToRadians(OrbitPitch);
+
+	FVector Dir;
+	Dir.X = FMath::Cos(PitchRad) * FMath::Cos(YawRad);
+	Dir.Y = FMath::Cos(PitchRad) * FMath::Sin(YawRad);
+	Dir.Z = FMath::Sin(PitchRad);
+
+	FVector NewLocation = OrbitCenter + Dir * OrbitDistance;
+	FRotator NewRotation = (OrbitCenter - NewLocation).Rotation();
+
+	CaptureActor->SetActorLocationAndRotation(NewLocation, NewRotation);
+}

@@ -74,7 +74,12 @@ float ULevelTransitionSubsystem::GetLoadingProgress() const
         return 100.f;
     }
 
-    return 50.f;
+    if (StreamingLevel->IsLevelLoaded())
+    {
+        return 90.f;
+    }
+
+    return 40.f;
 }
 
 void ULevelTransitionSubsystem::StartListening()

@@ -5,6 +5,7 @@
 
 #include "ExibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
 #include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "ExibitGameInstance/AudioMusicSubsystem.h"
 
 void UGameFlowSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
@@ -48,6 +49,14 @@ void UGameFlowSubsystem::StartFlow()
 		else
 		{
 			UE_LOG(LogTemp, Error, TEXT("[=== 启动链路 ===] StartFlow: LevelTransitionSubsystem 为 NULL"));
+		}
+
+		// 音乐子系统开始监听状态变化
+		UAudioMusicSubsystem* MusicSys = GI->GetSubsystem<UAudioMusicSubsystem>();
+		if (MusicSys)
+		{
+			UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] StartFlow: 通知 MusicSys->StartListening()"));
+			MusicSys->StartListening();
 		}
 	}
 

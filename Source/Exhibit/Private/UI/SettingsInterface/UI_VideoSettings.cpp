@@ -7,15 +7,19 @@
 void UUI_VideoSettings::NativeConstruct()
 {
     Super::NativeConstruct();
-    
-    // 初始化开始，忽略事件
+
     bIsInitializing = true;
 
+    // 从 UGameUserSettings 读取实际保存的窗口模式（持久化数据）
+    UGameUserSettings* UserSettings = GEngine->GetGameUserSettings();
+    CurrentWindowMode = UserSettings->GetFullscreenMode();
+
+    // 同步到 GameInstance 以备其他系统使用
     UExhibitGameInstance* GI = Cast<UExhibitGameInstance>(
         UGameplayStatics::GetGameInstance(GetWorld()));
     if (GI)
     {
-        CurrentWindowMode = GI->SavedWindowMode;
+        GI->SavedWindowMode = CurrentWindowMode;
     }
 
     if (WindowModeComboBox)
@@ -41,7 +45,7 @@ void UUI_VideoSettings::NativeConstruct()
         ResolutionComboBox->AddOption(TEXT("1920x1080"));
         ResolutionComboBox->AddOption(TEXT("2560x1440"));
 
-        FIntPoint CurrentRes = GEngine->GetGameUserSettings()->GetScreenResolution();
+        FIntPoint CurrentRes = UserSettings->GetScreenResolution();
         ResolutionComboBox->SetSelectedOption(
             FString::Printf(TEXT("%dx%d"), CurrentRes.X, CurrentRes.Y));
 
@@ -50,24 +54,25 @@ void UUI_VideoSettings::NativeConstruct()
     }
 
     UpdateResolutionComboBox();
-    
-    // 初始化结束，开始响应事件
+
     bIsInitializing = false;
 }
 
 void UUI_VideoSettings::OnResolutionChanged(FString SelectedItem, ESelectInfo::Type SelectionType)
 {
-    
-    if (bIsInitializing) return; 
-    
-    // 解析分辨率字符串
+    if (bIsInitializing) return;
+
     TArray<FString> Parts;
     SelectedItem.ParseIntoArray(Parts, TEXT("x"));
     if (Parts.Num() == 2)
     {
         int32 Width = FCString::Atoi(*Parts[0]);
         int32 Height = FCString::Atoi(*Parts[1]);
-        GEngine->GetGameUserSettings()->SetScreenResolution(FIntPoint(Width, Height));
+
+        UGameUserSettings* UserSettings = GEngine->GetGameUserSettings();
+        UserSettings->SetScreenResolution(FIntPoint(Width, Height));
+        // 设置分辨率时同步窗口模式，确保引擎正确处理
+        UserSettings->SetFullscreenMode(CurrentWindowMode);
         ApplySettings();
     }
 }
@@ -106,7 +111,9 @@ void UUI_VideoSettings::OnWindowModeChanged(FString SelectedItem, ESelectInfo::T
 
 void UUI_VideoSettings::ApplySettings()
 {
-    GEngine->GetGameUserSettings()->ApplySettings(false);
+    UGameUserSettings* UserSettings = GEngine->GetGameUserSettings();
+    UserSettings->ApplySettings(false);
+    UserSettings->SaveSettings();
 }
 
 void UUI_VideoSettings::UpdateResolutionComboBox()

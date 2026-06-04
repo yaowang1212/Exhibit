@@ -49,13 +49,11 @@ void UUI_Loading::UpdateProgress(float Percent)
 	// Clamp 到合法范围
 	Percent = FMath::Clamp(Percent, 0.f, 100.f);
 
-	TargetProgress = Percent;
-	SmoothProgress = FMath::Min(SmoothProgress, TargetProgress);
-
-	// 首次设置直接显示，不等待动画
-	if (FMath::IsNearlyZero(TargetProgress) || FMath::IsNearlyEqual(SmoothProgress, 0.f))
+	// 只在初始化（回到 0）或者进度回退时直接跳转
+	if (FMath::IsNearlyZero(Percent) || Percent < TargetProgress)
 	{
 		SmoothProgress = Percent;
+		TargetProgress = Percent;
 		if (LoadingProgressBar)
 		{
 			LoadingProgressBar->SetPercent(Percent / 100.f);
@@ -66,5 +64,9 @@ void UUI_Loading::UpdateProgress(float Percent)
 				FText::FromString(FString::Printf(TEXT("%d%%"), FMath::RoundToInt(Percent)))
 			);
 		}
+		return;
 	}
+
+	// 正常向前推进：更新目标值，让 NativeTick 做平滑插值
+	TargetProgress = Percent;
 }

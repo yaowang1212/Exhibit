@@ -56,7 +56,7 @@ void UInteractComponent::TickComponent(float DeltaTime, ELevelTick TickType,FAct
 void UInteractComponent::TryInteract()
 {
 	AExhibitPlayerController* PC = Cast<AExhibitPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
-    
+
 	if (!PC) return;
 
 	// 如果 UI 已经打开，按 F 就关闭
@@ -79,7 +79,7 @@ void UInteractComponent::TryInteract()
 			{
 				SFXSys->PlayInteractSound(Interactable->GetActorLocation());
 			}
-			
+
 			PC->ShowExhibitDetail(Interactable->ReferenceItem, Interactable);
 		}
 	}

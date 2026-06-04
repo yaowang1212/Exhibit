@@ -32,6 +32,7 @@ void UExhibitGameInstance::Init()
 	if (MusicSys)
 	{
 		MusicSys->SetPlaylist(MusicPlaylist);
+		MusicSys->SetMainMenuPlaylist(MainMenuMusicPlaylist);
 	}
 }
 
@@ -57,7 +58,8 @@ void UExhibitGameInstance::OnStart()
 	UAudioMusicSubsystem* MusicSys = GetSubsystem<UAudioMusicSubsystem>();
 	if (MusicSys)
 	{
-		MusicSys->Play();
+		// 音乐播放改为由 GameFlow 状态驱动（MainMenu → 主菜单音乐, Playing → 游戏音乐）
+		UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] OnStart: 音乐子系统已就绪，播放由 GameFlow 控制"));
 	}
 
 	// 把配置资产传给音效子系统

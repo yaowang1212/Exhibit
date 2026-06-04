@@ -47,11 +47,14 @@ public:
 	TSubclassOf<UUI_Loading> LoadingWidgetClass;
 	
 protected:
-	
+
 	UPROPERTY(EditDefaultsOnly, Category = "MusicSubSystem | Music")
 	TArray<TSoftObjectPtr<USoundBase>> MusicPlaylist;
-	
+
+	UPROPERTY(EditDefaultsOnly, Category = "MusicSubSystem | Music")
+	TArray<TSoftObjectPtr<USoundBase>> MainMenuMusicPlaylist;
+
 	UPROPERTY(EditDefaultsOnly, Category = "AudioSubsystem | Audio")
 	TObjectPtr<USoundConfigDataAsset> SoundConfig;
-	
+
 };
