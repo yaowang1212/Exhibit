@@ -77,6 +77,7 @@ void UExhibitGameInstance::OnStart()
 		UIMgr->SettingsWidgetClass = SettingsWidgetClass;
 		UIMgr->MainMenuWidgetClass = MainMenuWidgetClass;
 		UIMgr->LoadingWidgetClass = LoadingWidgetClass;
+		UIMgr->InventoryWidgetClass = InventoryWidgetClass;
 		UE_LOG(LogTemp, Log, TEXT("[=== 启动链路 ===] OnStart: Widget类已传递给UIManagerSubsystem"));
 	}
 	else

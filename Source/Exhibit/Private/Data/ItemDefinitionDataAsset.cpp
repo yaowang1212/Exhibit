@@ -11,6 +11,7 @@ UItemDefinitionDataAsset* UItemDefinitionDataAsset::CreateItemCopy(UObject* NewO
 	ItemCopy->Type = this->Type;
 	ItemCopy->ItemSound = this->ItemSound;
 	ItemCopy->ItemMesh = this->ItemMesh;
+	ItemCopy->ItemIcon = this->ItemIcon;
 	ItemCopy->PreviewCameraDistance = this->PreviewCameraDistance;
 	ItemCopy->PreviewCameraHeight = this->PreviewCameraHeight;
 

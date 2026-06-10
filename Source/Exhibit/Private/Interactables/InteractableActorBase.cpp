@@ -5,8 +5,11 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/WidgetComponent.h"
+#include "Core/ExhibitPlayerController.h"
 #include "Data/ItemData.h"
 #include "Data/ItemDefinitionDataAsset.h"
+#include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "Kismet/GameplayStatics.h"
 #include "UI/UI_ExhibitNameWidget.h"
 
 // Sets default values
@@ -174,8 +177,22 @@ void AInteractableActorBase::HideWidget_Implementation()
 
 void AInteractableActorBase::OnInteract_Implementation(AActor* Interactor)
 {
-	IInteractableInterface::OnInteract_Implementation(Interactor);
-	
+	if (!ReferenceItem) return;
+
+	// 播放交互音效
+	if (UWorld* World = GetWorld())
+	{
+		if (UAudioSFXSubsystem* SFXSys = UGameplayStatics::GetGameInstance(World)->GetSubsystem<UAudioSFXSubsystem>())
+		{
+			SFXSys->PlayInteractSound(GetActorLocation());
+		}
+	}
+
+	// 打开展品详情
+	if (AExhibitPlayerController* PC = Cast<AExhibitPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0)))
+	{
+		PC->ShowExhibitDetail(ReferenceItem, this);
+	}
 }
 
 void AInteractableActorBase::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,

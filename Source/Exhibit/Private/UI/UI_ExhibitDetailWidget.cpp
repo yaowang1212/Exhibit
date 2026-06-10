@@ -37,8 +37,8 @@ void UUI_ExhibitDetailWidget::SetExhibitData(UItemDefinitionDataAsset* InData)
 		FText TypeText;
 		switch (InData->Type)
 		{
-		case EItemType::Tool:
-			TypeText = FText::FromString(TEXT("类型:工具"));
+		case EItemType::Item:
+			TypeText = FText::FromString(TEXT("类型:物品"));
 			break;
 		case EItemType::CulturalRelic:
 			TypeText = FText::FromString(TEXT("类型:文物"));
@@ -57,7 +57,7 @@ void UUI_ExhibitDetailWidget::SetExhibitData(UItemDefinitionDataAsset* InData)
 
 	if (CloseHintText)
 	{
-		CloseHintText->SetText(FText::FromString(TEXT("F/ESC退出")));
+		CloseHintText->SetText(FText::FromString(TEXT("ESC退出")));
 	}
 
 	// 从 InspectComp 获取 Runtime 创建的 RenderTarget

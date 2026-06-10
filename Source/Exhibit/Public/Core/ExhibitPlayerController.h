@@ -14,6 +14,8 @@ class UTextureRenderTarget2D;
 class UUI_HUDWidget;
 class UUI_SettingsWidget;
 class UInspectSystemComp;
+class UInputMappingContext;
+class UInputAction;
 
 /**
  * 
@@ -37,11 +39,22 @@ public:
 	virtual void SetupInputComponent() override;
 	UFUNCTION()
 	void OnEscPressed();
-	/*// 函数
-	void MoveCaptureTo(AInteractableActorBase* Target);*/
-	
+
+	UFUNCTION()
+	void ToggleInventory();
+
 	UPROPERTY()
 	TObjectPtr<UInspectSystemComp> InspectComp;
+
+protected:
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputMappingContext> UIContext;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> EscAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> InventoryAction;
 
 };
 

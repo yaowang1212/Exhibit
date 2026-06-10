@@ -2,11 +2,12 @@
 
 
 #include "Core/ExhibitCharacter.h"
+#include "EnhancedInputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "InputAction.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interactables/InteractComponent.h"
-
+#include "Inventory/InventoryComp.h"
 
 
 // Sets default values
@@ -35,6 +36,9 @@ AExhibitCharacter::AExhibitCharacter()
 	check(InteractComp != nullptr);
 	
 	GetCharacterMovement()->MaxWalkSpeed = 300.f;
+	
+	//创建库存组件
+	InventoryComp = CreateDefaultSubobject<UInventoryComp>("InventoryComp");
 	
 	
 }

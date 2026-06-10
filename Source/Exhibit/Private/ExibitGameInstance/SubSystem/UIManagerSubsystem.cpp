@@ -2,14 +2,17 @@
 
 
 #include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "Core/ExhibitCharacter.h"
 #include "Core/ExhibitPlayerController.h"
-#include "UI/HUD/UI_HUDWidget.h"
-#include "UI/UI_ExhibitDetailWidget.h"
-#include "UI/SettingsInterface/UI_SettingsWidget.h"
+#include "Inventory/InventoryComp.h"
 #include "Kismet/GameplayStatics.h"
 #include "ExibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
+#include "UI/HUD/UI_HUDWidget.h"
 #include "UI/LoadingUI/UI_Loading.h"
 #include "UI/MainMenu/UI_MainMenu.h"
+#include "UI/SettingsInterface/UI_SettingsWidget.h"
+#include "UI/UI_ExhibitDetailWidget.h"
+#include "UI/UI_InventoryWidget.h"
 
 void UUIManagerSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
@@ -120,6 +123,56 @@ void UUIManagerSubsystem::HideExhibitDetail()
 bool UUIManagerSubsystem::IsDetailOpen() const
 {
     return ExhibitDetailWidget && ExhibitDetailWidget->IsInViewport();
+}
+
+void UUIManagerSubsystem::ShowInventory()
+{
+    APlayerController* PC = GetPC();
+    if (!PC) return;
+
+    if (!InventoryWidgetClass)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("UIManager: InventoryWidgetClass 为空，检查 GameInstance 配置"));
+        return;
+    }
+
+    if (!InventoryWidget)
+    {
+        InventoryWidget = CreateWidget<UUI_InventoryWidget>(PC, InventoryWidgetClass);
+    }
+
+    if (InventoryWidget)
+    {
+        // 自动从角色身上查找 InventoryComp 并绑定
+        if (AExhibitCharacter* Char = Cast<AExhibitCharacter>(PC->GetPawn()))
+        {
+            InventoryWidget->BindInventoryComp(Char->InventoryComp);
+        }
+
+        InventoryWidget->AddToViewport();
+
+        PC->bShowMouseCursor = true;
+        FInputModeGameAndUI InputMode;
+        InputMode.SetHideCursorDuringCapture(false);
+        PC->SetInputMode(InputMode);
+    }
+}
+
+void UUIManagerSubsystem::HideInventory()
+{
+    APlayerController* PC = GetPC();
+    if (!PC) return;
+
+    if (InventoryWidget)
+    {
+        InventoryWidget->RemoveFromParent();
+        RestoreInputMode();
+    }
+}
+
+bool UUIManagerSubsystem::IsInventoryOpen() const
+{
+    return InventoryWidget && InventoryWidget->IsInViewport();
 }
 
 void UUIManagerSubsystem::OnLoadingProgressUpdated(float Percent)
@@ -315,9 +368,9 @@ bool UUIManagerSubsystem::IsSettingsOpen() const
 
 void UUIManagerSubsystem::HandleEscPressed()
 {
+    // 优先处理关闭逻辑：任何界面打开时，ESC 都应能关闭（不受游戏状态限制）
     if (IsDetailOpen())
     {
-        // 通知 PlayerController 走完整的结束流程
         APlayerController* PC = GetPC();
         if (AExhibitPlayerController* ExhibitPC = Cast<AExhibitPlayerController>(PC))
         {
@@ -325,11 +378,28 @@ void UUIManagerSubsystem::HandleEscPressed()
         }
         return;
     }
+    if (IsInventoryOpen())
+    {
+        HideInventory();
+        return;
+    }
     if (IsSettingsOpen())
     {
         HideSettings();
         return;
     }
+
+    // 以下为"无界面时打开设置"的逻辑，主菜单状态下不允许
+    UGameInstance* GI = GetGameInstance();
+    if (GI)
+    {
+        UGameFlowSubsystem* FlowSys = GI->GetSubsystem<UGameFlowSubsystem>();
+        if (FlowSys && FlowSys->GetCurrentState() == EGameFlowState::MainMenu)
+        {
+            return;
+        }
+    }
+
     ShowSettings();
-    
+
 }

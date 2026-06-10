@@ -13,6 +13,7 @@ class USoundBase;
 class USoundConfigDataAsset;
 class UUI_MainMenu;
 class UUI_Loading;
+class UUI_InventoryWidget;
 
 /**
  * 
@@ -45,6 +46,9 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, Category = "UI")
 	TSubclassOf<UUI_Loading> LoadingWidgetClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "UI")
+	TSubclassOf<UUI_InventoryWidget> InventoryWidgetClass;
 	
 protected:
 

@@ -4,7 +4,6 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
-#include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
 #include "EnhancedInputSubsystems.h"
 #include "ExhibitCharacter.generated.h"
@@ -14,6 +13,7 @@ class UInputMappingContext;
 class UInputAction;
 class UCameraComponent;
 class UInteractComponent;
+class UInventoryComp;
 
 UCLASS()
 class EXHIBIT_API AExhibitCharacter : public ACharacter
@@ -50,16 +50,18 @@ protected:
 	TObjectPtr<UInputAction> InteractAction;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input | Sensitivity")
 	float Sensitivity = 0.5f;
-	
-	
+
 public:
-	
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly,Category="Play|Camera")
 	TObjectPtr<UCameraComponent> playCamera;
-	
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
 	TObjectPtr<UInteractComponent> InteractComp;
-	
+
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Inventory")
+	TObjectPtr<UInventoryComp> InventoryComp;
+
 
 public:
 	UFUNCTION()

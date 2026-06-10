@@ -15,7 +15,7 @@ class UItemDefinitionDataAsset;
 UENUM()
 enum class EItemType : uint8
 {
-	Tool UMETA(DisplayName="Tool"),
+	Item UMETA(DisplayName="Tool"),
 	CulturalRelic UMETA(DisplayName="Cultural relic")
 };
 

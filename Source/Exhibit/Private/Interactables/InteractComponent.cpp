@@ -7,8 +7,6 @@
 #include "GameFramework/Actor.h"
 #include "DrawDebugHelpers.h"
 #include "Core/ExhibitPlayerController.h"
-#include "Data/ItemDefinitionDataAsset.h"
-#include "ExibitGameInstance/AudioSFXSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values for this component's properties
@@ -66,22 +64,11 @@ void UInteractComponent::TryInteract()
 		return;
 	}
 
-	// UI 没开，检查当前是否有交互目标
+	// UI 没开，通过接口调用当前交互目标的具体行为
+	// 展品 → 打开详情UI，拾取物 → 加入背包
 	if (CurrentInteractable.IsValid())
 	{
-		AInteractableActorBase* Interactable = Cast<AInteractableActorBase>(CurrentInteractable.Get());
-		if (Interactable && Interactable->ReferenceItem)
-		{
-			// 播放交互音效
-			UAudioSFXSubsystem* SFXSys = UGameplayStatics::GetGameInstance(GetWorld())
-				->GetSubsystem<UAudioSFXSubsystem>();
-			if (SFXSys)
-			{
-				SFXSys->PlayInteractSound(Interactable->GetActorLocation());
-			}
-
-			PC->ShowExhibitDetail(Interactable->ReferenceItem, Interactable);
-		}
+		IInteractableInterface::Execute_OnInteract(CurrentInteractable.Get(), GetOwner());
 	}
 }
 

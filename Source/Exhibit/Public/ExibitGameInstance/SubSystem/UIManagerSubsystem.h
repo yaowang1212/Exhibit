@@ -14,6 +14,7 @@ class UItemDefinitionDataAsset;
 class AInteractableActorBase;
 class UUI_MainMenu;
 class UUI_Loading;
+class UUI_InventoryWidget;
 /**
  * 
  */
@@ -49,6 +50,11 @@ public:
 	void HideSettings();
 	bool IsSettingsOpen() const;
 
+	// 库存 UI
+	void ShowInventory();
+	void HideInventory();
+	bool IsInventoryOpen() const;
+
 	// ESC 处理（Controller 直接调这一个）
 	void HandleEscPressed();
 
@@ -56,10 +62,11 @@ public:
 	TSubclassOf<UUI_HUDWidget> HUDWidgetClass;
 	TSubclassOf<UUI_ExhibitDetailWidget> ExhibitDetailWidgetClass;
 	TSubclassOf<UUI_SettingsWidget> SettingsWidgetClass;
-	
+
 	// Widget 类
 	TSubclassOf<UUI_MainMenu> MainMenuWidgetClass;
 	TSubclassOf<UUI_Loading> LoadingWidgetClass;
+	TSubclassOf<UUI_InventoryWidget> InventoryWidgetClass;
 
 private:
 	APlayerController* GetPC() const;
@@ -80,4 +87,7 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UUI_SettingsWidget> SettingsWidget;
+
+	UPROPERTY()
+	TObjectPtr<UUI_InventoryWidget> InventoryWidget;
 };
