@@ -1,6 +1,6 @@
-﻿#include "UI/SettingsInterface/UI_VideoSettings.h"
+﻿#include "UI/Settings/UI_VideoSettings.h"
 #include "Components/ComboBoxString.h"
-#include "ExibitGameInstance/ExhibitGameInstance.h"
+#include "ExhibitGameInstance/ExhibitGameInstance.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Kismet/GameplayStatics.h"
 

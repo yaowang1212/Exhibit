@@ -3,7 +3,7 @@
 
 #include "Core/ExhibitPlayerController.h"
 #include "Kismet/GameplayStatics.h"
-#include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Core/Component/InspectSystemComp.h"
 #include "EnhancedInputComponent.h"
 #include "InputAction.h"

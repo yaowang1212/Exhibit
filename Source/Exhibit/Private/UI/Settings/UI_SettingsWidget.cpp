@@ -1,11 +1,11 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "UI/SettingsInterface/UI_SettingsWidget.h"
+#include "UI/Settings/UI_SettingsWidget.h"
 
 #include "Components/Button.h"
 #include "Components/WidgetSwitcher.h"
-#include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 
 void UUI_SettingsWidget::NativeConstruct()

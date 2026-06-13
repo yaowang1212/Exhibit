@@ -6,7 +6,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interactables/InteractableActorBase.h"
 #include "Kismet/GameplayStatics.h"
-#include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Data/ItemDefinitionDataAsset.h"
 
 UInspectSystemComp::UInspectSystemComp()

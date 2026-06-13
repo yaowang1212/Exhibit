@@ -1,8 +1,8 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ExibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
-#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/GameFlowSubsystem.h"
 #include "Engine/LevelStreaming.h"
 #include "Kismet/GameplayStatics.h"
 #include "Tickable.h"

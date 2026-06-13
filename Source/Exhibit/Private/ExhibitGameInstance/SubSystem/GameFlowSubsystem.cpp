@@ -1,11 +1,11 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/GameFlowSubsystem.h"
 
-#include "ExibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
-#include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
-#include "ExibitGameInstance/AudioMusicSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioMusicSubsystem.h"
 
 void UGameFlowSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {

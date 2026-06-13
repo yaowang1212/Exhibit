@@ -1,18 +1,18 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Core/ExhibitCharacter.h"
 #include "Core/ExhibitPlayerController.h"
 #include "Inventory/InventoryComp.h"
 #include "Kismet/GameplayStatics.h"
-#include "ExibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
 #include "UI/HUD/UI_HUDWidget.h"
-#include "UI/LoadingUI/UI_Loading.h"
+#include "UI/Loading/UI_Loading.h"
 #include "UI/MainMenu/UI_MainMenu.h"
-#include "UI/SettingsInterface/UI_SettingsWidget.h"
-#include "UI/UI_ExhibitDetailWidget.h"
-#include "UI/UI_InventoryWidget.h"
+#include "UI/Settings/UI_SettingsWidget.h"
+#include "UI/Exhibit/UI_ExhibitDetailWidget.h"
+#include "UI/Inventory/UI_InventoryWidget.h"
 
 void UUIManagerSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {

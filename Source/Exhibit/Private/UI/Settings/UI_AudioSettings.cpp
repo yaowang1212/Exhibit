@@ -1,14 +1,14 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "UI/SettingsInterface/UI_AudioSettings.h"
+#include "UI/Settings/UI_AudioSettings.h"
 
 #include "Components/Button.h"
 #include "Components/Slider.h"
-#include "ExibitGameInstance/AudioMusicSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioMusicSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/TextBlock.h"
-#include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
 
 
 void UUI_AudioSettings::NativeConstruct()

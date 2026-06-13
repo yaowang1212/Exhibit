@@ -1,8 +1,8 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ExibitGameInstance/AudioMusicSubsystem.h"
-#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioMusicSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/GameFlowSubsystem.h"
 #include "Components/AudioComponent.h"
 #include "Sound/SoundBase.h"
 #include "Kismet/GameplayStatics.h"

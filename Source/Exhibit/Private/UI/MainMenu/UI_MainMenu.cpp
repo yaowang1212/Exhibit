@@ -3,8 +3,8 @@
 
 #include "UI/MainMenu/UI_MainMenu.h"
 #include "Components/Button.h"
-#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
-#include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/GameFlowSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 
 void UUI_MainMenu::NativeConstruct()

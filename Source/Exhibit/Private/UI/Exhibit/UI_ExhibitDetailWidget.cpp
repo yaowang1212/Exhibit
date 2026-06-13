@@ -1,4 +1,4 @@
-#include "UI/UI_ExhibitDetailWidget.h"
+#include "UI/Exhibit/UI_ExhibitDetailWidget.h"
 #include "Components/TextBlock.h"
 #include "Data/ItemDefinitionDataAsset.h"
 #include "Data/ItemData.h"

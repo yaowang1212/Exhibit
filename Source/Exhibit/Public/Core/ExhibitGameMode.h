@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "ExhibitCharacter.h"
 #include "GameFramework/GameModeBase.h"
-#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/GameFlowSubsystem.h"
 #include "ExhibitGameMode.generated.h"
 
 class AExhibitCharacter;

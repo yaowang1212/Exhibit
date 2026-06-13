@@ -46,6 +46,28 @@ GameInstance (UExhibitGameInstance)
 3. Controller → `UIManagerSubsystem.ShowExhibitDetail()` + `InspectSystemComp.BeginInspect()` (activates SceneCapture2D)
 4. ESC → `UIManagerSubsystem.HandleEscPressed()` (closes detail first, then settings, then exits)
 
+### Source Structure
+
+```
+Source/Exhibit/
+├── Public/
+│   ├── Anim/
+│   ├── AnimNotify/
+│   ├── Core/Component/
+│   ├── Data/
+│   ├── ExhibitGameInstance/SubSystem/  — All 5 subsystems
+│   ├── Interactables/
+│   ├── Inventory/
+│   └── UI/
+│       ├── Exhibit/      — Detail + Name widgets
+│       ├── HUD/
+│       ├── Inventory/    — InventorySlot + InventoryWidget
+│       ├── Loading/
+│       ├── MainMenu/
+│       └── Settings/     — Audio, Control, QuitPanel, Video settings
+└── Private/  — mirrors Public/ structure
+```
+
 ### Content Structure
 
 ```

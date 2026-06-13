@@ -1,13 +1,13 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ExibitGameInstance/ExhibitGameInstance.h"
+#include "ExhibitGameInstance/ExhibitGameInstance.h"
 #include "Data/SoundConfigDataAsset.h"
-#include "ExibitGameInstance/AudioMusicSubsystem.h"
-#include "ExibitGameInstance/AudioSFXSubsystem.h"
-#include "ExibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
-#include "ExibitGameInstance/SubSystem/UIManagerSubsystem.h"
-#include "UI/LoadingUI/UI_Loading.h"
+#include "ExhibitGameInstance/SubSystem/AudioMusicSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/LevelTransitionSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
+#include "UI/Loading/UI_Loading.h"
 #include "UI/MainMenu/UI_MainMenu.h"
 
 void UExhibitGameInstance::Init()

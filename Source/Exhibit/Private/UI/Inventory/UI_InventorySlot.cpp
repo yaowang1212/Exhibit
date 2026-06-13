@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "UI/UI_InventorySlot.h"
+#include "UI/Inventory/UI_InventorySlot.h"
 #include "Components/TextBlock.h"
 #include "Components/Image.h"
 #include "Data/ItemDefinitionDataAsset.h"
@@ -25,10 +25,10 @@ void UUI_InventorySlot::SetItemData(UItemDefinitionDataAsset* InData)
 			ItemIcon->SetBrushFromTexture(Icon);
 			if (Icon)
 			{
-				// 用纹理实际尺寸作为笔刷参考，配合 Uniform 缩放不变形
-				FSlateBrush& Brush = ItemIcon->Brush;
+				FSlateBrush Brush = ItemIcon->GetBrush();
 				Brush.ImageSize = FVector2D(Icon->GetSizeX(), Icon->GetSizeY());
 				Brush.DrawAs = ESlateBrushDrawType::Image;
+				ItemIcon->SetBrush(Brush);
 			}
 		}
 

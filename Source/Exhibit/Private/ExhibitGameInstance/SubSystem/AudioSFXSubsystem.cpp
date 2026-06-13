@@ -1,7 +1,7 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
 
 #include "Data/SoundConfigDataAsset.h"
 #include "Sound/SoundBase.h"

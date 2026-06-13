@@ -2,7 +2,7 @@
 
 
 #include "AnimNotify/AnimNotify_Footstep.h"
-#include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundBase.h"
 

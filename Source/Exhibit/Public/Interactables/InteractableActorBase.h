@@ -62,6 +62,9 @@ public:
 	virtual void ShowWidget_Implementation() override;
 	virtual void HideWidget_Implementation() override;
 	virtual void OnInteract_Implementation(AActor* Interactor) override;
+
+	// 子类重写以返回不同的交互类型文本
+	virtual FText GetInteractTypeText() const;
 	
 	UFUNCTION(BlueprintImplementableEvent)
 	void ItemAscending();

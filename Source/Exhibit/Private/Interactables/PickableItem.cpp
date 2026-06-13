@@ -26,3 +26,8 @@ void APickableItem::OnInteract_Implementation(AActor* Interactor)
 		Destroy();
 	}
 }
+
+FText APickableItem::GetInteractTypeText() const
+{
+	return FText::FromString(TEXT("可拾取"));
+}

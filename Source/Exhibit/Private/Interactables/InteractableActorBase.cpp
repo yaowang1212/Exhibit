@@ -8,9 +8,9 @@
 #include "Core/ExhibitPlayerController.h"
 #include "Data/ItemData.h"
 #include "Data/ItemDefinitionDataAsset.h"
-#include "ExibitGameInstance/AudioSFXSubsystem.h"
+#include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
 #include "Kismet/GameplayStatics.h"
-#include "UI/UI_ExhibitNameWidget.h"
+#include "UI/Exhibit/UI_ExhibitNameWidget.h"
 
 // Sets default values
 AInteractableActorBase::AInteractableActorBase()
@@ -117,11 +117,6 @@ void AInteractableActorBase::PostEditChangeProperty(FPropertyChangedEvent& Prope
 
 void AInteractableActorBase::Initialize()
 {
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1,5,FColor::Blue,TEXT("交互物体初始化"));
-	}
-	
 	if (InteractableDataTable && !ID.IsNone())
 	{
 		const FItemDataDefinitionTable* TempTableRow = InteractableDataTable->FindRow<FItemDataDefinitionTable>(ID,ID.ToString());
@@ -162,6 +157,7 @@ void AInteractableActorBase::ShowWidget_Implementation()
 		if (NameWidget && ReferenceItem)
 		{
 			NameWidget->SetExhibitName(ReferenceItem->Name);
+			NameWidget->SetInteractType(GetInteractTypeText());
 		}
 	}
 	
@@ -173,6 +169,11 @@ void AInteractableActorBase::HideWidget_Implementation()
 	{
 		InteractableWidget->SetVisibility(false);
 	}
+}
+
+FText AInteractableActorBase::GetInteractTypeText() const
+{
+	return FText::FromString(TEXT("可观看"));
 }
 
 void AInteractableActorBase::OnInteract_Implementation(AActor* Interactor)

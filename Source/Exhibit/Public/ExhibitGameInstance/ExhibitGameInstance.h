@@ -5,8 +5,8 @@
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
 #include "UI/HUD/UI_HUDWidget.h"
-#include "UI/UI_ExhibitDetailWidget.h"
-#include "UI/SettingsInterface/UI_SettingsWidget.h"
+#include "UI/Exhibit/UI_ExhibitDetailWidget.h"
+#include "UI/Settings/UI_SettingsWidget.h"
 #include "ExhibitGameInstance.generated.h"
 
 class USoundBase;

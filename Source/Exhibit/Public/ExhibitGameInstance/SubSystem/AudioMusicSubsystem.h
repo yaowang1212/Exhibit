@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
-#include "ExibitGameInstance/SubSystem/GameFlowSubsystem.h"
+#include "GameFlowSubsystem.h"
 #include "AudioMusicSubsystem.generated.h"
 
 class UAudioComponent;

@@ -19,9 +19,16 @@ public:
 	// 设置显示的名称
 	void SetExhibitName(const FText& InName);
 
+	// 设置交互类型文本（可观看/可拾取）
+	void SetInteractType(const FText& InType);
+
 protected:
 	// BindWidget 让这个变量和 UMG 里同名的控件自动绑定
 	// UMG 里必须有一个叫 ExhibitNameText 的 Text 控件
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> ExhibitNameText;
+
+	// UMG 里必须有一个叫 InteractTypeText 的 Text 控件
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UTextBlock> InteractTypeText;
 };
