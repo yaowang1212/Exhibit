@@ -11,6 +11,7 @@ class ASceneCapture2D;
 class AExhibitCharacter;
 class USceneCaptureComponent2D;
 class UTextureRenderTarget2D;
+class UUserWidget;
 
 UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class EXHIBIT_API UInspectSystemComp : public UActorComponent
@@ -24,8 +25,11 @@ public:
 	// 开始查看展品
 	void BeginInspect(AInteractableActorBase* Target);
 
-	// 结束查看展品
+	// 结束查看展品（清理状态，不操作 UI）
 	void EndInspect();
+
+	// 响应 UI 栈弹出
+	void OnDetailWidgetBeforePop(UUserWidget* Widget);
 
 	bool IsInspecting() const { return bIsInspecting; }
 
@@ -56,6 +60,8 @@ private:
 	TObjectPtr<UTextureRenderTarget2D> PreviewRenderTarget;
 
 	bool bIsInspecting = false;
+
+	FDelegateHandle PopDelegateHandle;
 
 	// 轨道相机参数
 	FVector OrbitCenter = FVector::ZeroVector;

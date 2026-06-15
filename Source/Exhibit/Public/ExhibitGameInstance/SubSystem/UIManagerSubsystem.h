@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -10,14 +10,12 @@
 class UUI_HUDWidget;
 class UUI_ExhibitDetailWidget;
 class UUI_SettingsWidget;
-class UItemDefinitionDataAsset;
-class AInteractableActorBase;
 class UUI_MainMenu;
 class UUI_Loading;
 class UUI_InventoryWidget;
-/**
- * 
- */
+
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnWidgetBeforePop, UUserWidget* /*Widget*/);
+
 UCLASS()
 class EXHIBIT_API UUIManagerSubsystem : public UGameInstanceSubsystem
 {
@@ -25,69 +23,72 @@ class EXHIBIT_API UUIManagerSubsystem : public UGameInstanceSubsystem
 public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 
-	// HUD
+	// ---- HUD（独立管理，不进栈）----
 	void ShowHUD();
 	void HideHUD();
 
-	// 展品详情
-	void ShowExhibitDetail(UItemDefinitionDataAsset* InData, AInteractableActorBase* Target);
-	void HideExhibitDetail();
-	bool IsDetailOpen() const;
-	
+	// ---- UI 栈 ----
+	UFUNCTION(BlueprintCallable, Category = "UIManager|Stack")
+	UUserWidget* PushUI(UClass* WidgetClass);
+
+	UFUNCTION(BlueprintCallable, Category = "UIManager|Stack")
+	void PopUI();
+
+	UFUNCTION(BlueprintCallable, Category = "UIManager|Stack")
+	int32 PopTo(UClass* WidgetClass);
+
+	UFUNCTION(BlueprintCallable, Category = "UIManager|Stack")
+	void PopAll();
+
+	UFUNCTION(BlueprintCallable, Category = "UIManager|Stack")
+	bool IsStackEmpty() const;
+
+	UFUNCTION(BlueprintCallable, Category = "UIManager|Stack")
+	bool IsTopWidget(UClass* WidgetClass) const;
+
+	// ---- Loading（独立管理，不进栈）----
 	UFUNCTION()
 	void OnLoadingProgressUpdated(float Percent);
-	
+
 	UFUNCTION()
 	void OnGameStateChanged(EGameFlowState NewState);
 	void StartListening();
-	void ShowMainMenu();
-	void HideMainMenu();
-	void ShowLoadingUI();
-	void HideLoadingUI();
-	
-	// 设置界面
-	void ShowSettings();
-	void HideSettings();
-	bool IsSettingsOpen() const;
 
-	// 库存 UI
-	void ShowInventory();
-	void HideInventory();
-	bool IsInventoryOpen() const;
+	// ---- Delegates ----
+	FOnWidgetBeforePop OnWidgetBeforePop;
 
-	// ESC 处理（Controller 直接调这一个）
+	// ---- ESC 处理（Controller 直接调这一个）----
 	void HandleEscPressed();
 
-	// Widget 类由 GameInstance 配置后传入
+	// ---- Widget 类（由 GameInstance 配置后传入）----
 	TSubclassOf<UUI_HUDWidget> HUDWidgetClass;
 	TSubclassOf<UUI_ExhibitDetailWidget> ExhibitDetailWidgetClass;
 	TSubclassOf<UUI_SettingsWidget> SettingsWidgetClass;
-
-	// Widget 类
 	TSubclassOf<UUI_MainMenu> MainMenuWidgetClass;
 	TSubclassOf<UUI_Loading> LoadingWidgetClass;
 	TSubclassOf<UUI_InventoryWidget> InventoryWidgetClass;
 
 private:
 	APlayerController* GetPC() const;
-	void RestoreInputMode();
+	void UpdateInputMode();
+	UUserWidget* GetOrCreateWidget(UClass* WidgetClass);
 
-	// Widget 实例
+	void ShowLoadingUI();
+	void HideLoadingUI();
+
+	// ---- 栈（Z-Order + 输入焦点）----
 	UPROPERTY()
-	TObjectPtr<UUI_MainMenu> MainMenuWidget;
+	TArray<TObjectPtr<UUserWidget>> UIStack;
+
+	// ---- 缓存池（Widget 实例复用）----
 	UPROPERTY()
-	TObjectPtr<UUI_Loading> LoadingWidget;
+	TMap<TObjectPtr<UClass>, TObjectPtr<UUserWidget>> WidgetCache;
 
-
+	// ---- HUD ----
 	UPROPERTY()
 	TObjectPtr<UUI_HUDWidget> HUDWidget;
 
+	// ---- Loading ----
 	UPROPERTY()
-	TObjectPtr<UUI_ExhibitDetailWidget> ExhibitDetailWidget;
-
-	UPROPERTY()
-	TObjectPtr<UUI_SettingsWidget> SettingsWidget;
-
-	UPROPERTY()
-	TObjectPtr<UUI_InventoryWidget> InventoryWidget;
+	TObjectPtr<UUI_Loading> LoadingWidget;
 };

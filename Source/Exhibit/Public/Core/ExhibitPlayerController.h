@@ -16,6 +16,7 @@ class UUI_SettingsWidget;
 class UInspectSystemComp;
 class UInputMappingContext;
 class UInputAction;
+class UUserWidget;
 
 /**
  * 
@@ -43,6 +44,8 @@ public:
 	UFUNCTION()
 	void ToggleInventory();
 
+	void OnInventoryWidgetBeforePop(UUserWidget* Widget);
+
 	UPROPERTY()
 	TObjectPtr<UInspectSystemComp> InspectComp;
 
@@ -56,6 +59,7 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	TObjectPtr<UInputAction> InventoryAction;
 
+	FDelegateHandle InventoryPopHandle;
 };
 
 

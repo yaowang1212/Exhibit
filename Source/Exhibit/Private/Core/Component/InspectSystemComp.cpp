@@ -8,6 +8,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Data/ItemDefinitionDataAsset.h"
+#include "UI/Exhibit/UI_ExhibitDetailWidget.h"
 
 UInspectSystemComp::UInspectSystemComp()
 {
@@ -47,7 +48,16 @@ void UInspectSystemComp::BeginInspect(AInteractableActorBase* Target)
 	if (GI)
 	{
 		UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
-		if (UIMgr) UIMgr->ShowExhibitDetail(Target->ReferenceItem, Target);
+		if (UIMgr)
+		{
+			UUserWidget* Widget = UIMgr->PushUI(UIMgr->ExhibitDetailWidgetClass);
+			if (UUI_ExhibitDetailWidget* Detail = Cast<UUI_ExhibitDetailWidget>(Widget))
+			{
+				Detail->SetExhibitData(Target->ReferenceItem);
+			}
+			PopDelegateHandle = UIMgr->OnWidgetBeforePop.AddUObject(
+				this, &UInspectSystemComp::OnDetailWidgetBeforePop);
+		}
 	}
 }
 
@@ -65,12 +75,25 @@ void UInspectSystemComp::EndInspect()
 	{
 		PC->SetIgnoreLookInput(false);
 	}
+}
+
+void UInspectSystemComp::OnDetailWidgetBeforePop(UUserWidget* Widget)
+{
+	if (!Widget || !Widget->GetClass()->IsChildOf(UUI_ExhibitDetailWidget::StaticClass()))
+	{
+		return;
+	}
+
+	EndInspect();
 
 	UGameInstance* GI = UGameplayStatics::GetGameInstance(GetWorld());
 	if (GI)
 	{
 		UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
-		if (UIMgr) UIMgr->HideExhibitDetail();
+		if (UIMgr)
+		{
+			UIMgr->OnWidgetBeforePop.Remove(PopDelegateHandle);
+		}
 	}
 }
 

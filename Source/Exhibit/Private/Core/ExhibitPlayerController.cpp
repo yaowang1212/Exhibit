@@ -2,12 +2,16 @@
 
 
 #include "Core/ExhibitPlayerController.h"
+#include "Core/ExhibitCharacter.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Core/Component/InspectSystemComp.h"
 #include "EnhancedInputComponent.h"
 #include "InputAction.h"
 #include "EnhancedInputSubsystems.h"
+#include "UI/Inventory/UI_InventoryWidget.h"
+#include "Inventory/InventoryComp.h"
 
 
 AExhibitPlayerController::AExhibitPlayerController()
@@ -38,7 +42,12 @@ void AExhibitPlayerController::ShowExhibitDetail(UItemDefinitionDataAsset* InDat
 
 void AExhibitPlayerController::HideExhibitDetail()
 {
-	if (InspectComp) InspectComp->EndInspect();
+	UGameInstance* GI = UGameplayStatics::GetGameInstance(GetWorld());
+	if (GI)
+	{
+		UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
+		if (UIMgr) UIMgr->PopUI();
+	}
 }
 
 bool AExhibitPlayerController::IsDetailOpen() const
@@ -74,13 +83,53 @@ void AExhibitPlayerController::ToggleInventory()
 	UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
 	if (!UIMgr) return;
 
-	if (UIMgr->IsInventoryOpen())
+	if (UIMgr->IsTopWidget(UIMgr->InventoryWidgetClass))
 	{
-		UIMgr->HideInventory();
+		UIMgr->PopUI();
 	}
 	else
 	{
-		UIMgr->ShowInventory();
+		if (AExhibitCharacter* Char = Cast<AExhibitCharacter>(GetPawn()))
+		{
+			Char->GetCharacterMovement()->DisableMovement();
+		}
+		SetIgnoreLookInput(true);
+
+		UUserWidget* Widget = UIMgr->PushUI(UIMgr->InventoryWidgetClass);
+		if (UUI_InventoryWidget* InvWidget = Cast<UUI_InventoryWidget>(Widget))
+		{
+			if (AExhibitCharacter* Char = Cast<AExhibitCharacter>(GetPawn()))
+			{
+				InvWidget->BindInventoryComp(Char->InventoryComp);
+			}
+		}
+
+		InventoryPopHandle = UIMgr->OnWidgetBeforePop.AddUObject(
+			this, &AExhibitPlayerController::OnInventoryWidgetBeforePop);
+	}
+}
+
+void AExhibitPlayerController::OnInventoryWidgetBeforePop(UUserWidget* Widget)
+{
+	if (!Widget || !Widget->GetClass()->IsChildOf(UUI_InventoryWidget::StaticClass()))
+	{
+		return;
+	}
+
+	if (AExhibitCharacter* Char = Cast<AExhibitCharacter>(GetPawn()))
+	{
+		Char->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
+	SetIgnoreLookInput(false);
+
+	UGameInstance* GI = UGameplayStatics::GetGameInstance(GetWorld());
+	if (GI)
+	{
+		UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
+		if (UIMgr)
+		{
+			UIMgr->OnWidgetBeforePop.Remove(InventoryPopHandle);
+		}
 	}
 }
 

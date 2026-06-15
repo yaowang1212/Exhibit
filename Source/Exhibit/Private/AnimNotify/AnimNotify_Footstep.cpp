@@ -11,9 +11,6 @@ void UAnimNotify_Footstep::Notify(USkeletalMeshComponent* MeshComp,
 	const FAnimNotifyEventReference& EventReference)
 {
 	Super::Notify(MeshComp, Animation, EventReference);
-
-	UE_LOG(LogTemp, Warning, TEXT("AnimNotify_Footstep 触发了"));
-
 	if (!MeshComp || !MeshComp->GetOwner())
 	{
 		UE_LOG(LogTemp, Warning, TEXT("MeshComp 或 Owner 为空"));
@@ -33,7 +30,6 @@ void UAnimNotify_Footstep::Notify(USkeletalMeshComponent* MeshComp,
 		UE_LOG(LogTemp, Warning, TEXT("SFXSubsystem 为空"));
 		return;
 	}
-
-	UE_LOG(LogTemp, Warning, TEXT("开始播放脚步声"));
+	
 	SFXSys->PlayFootstep(MeshComp->GetOwner()->GetActorLocation());
 }

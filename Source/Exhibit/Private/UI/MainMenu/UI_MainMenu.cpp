@@ -6,6 +6,7 @@
 #include "ExhibitGameInstance/SubSystem/GameFlowSubsystem.h"
 #include "ExhibitGameInstance/SubSystem/UIManagerSubsystem.h"
 #include "Kismet/GameplayStatics.h"
+#include "UI/Settings/UI_SettingsWidget.h"
 
 void UUI_MainMenu::NativeConstruct()
 {
@@ -40,7 +41,7 @@ void UUI_MainMenu::OnSettingsClicked()
 	if (!GI) return;
 
 	UUIManagerSubsystem* UIMgr = GI->GetSubsystem<UUIManagerSubsystem>();
-	if (UIMgr) UIMgr->ShowSettings();
+	if (UIMgr) UIMgr->PushUI(UIMgr->SettingsWidgetClass);
 }
 
 void UUI_MainMenu::OnQuitClicked()
