@@ -8,8 +8,6 @@
 #include "UI/Loading/UI_Loading.h"
 #include "UI/MainMenu/UI_MainMenu.h"
 #include "UI/Settings/UI_SettingsWidget.h"
-#include "UI/Exhibit/UI_ExhibitDetailWidget.h"
-#include "UI/Inventory/UI_InventoryWidget.h"
 #include "Blueprint/UserWidget.h"
 
 void UUIManagerSubsystem::Initialize(FSubsystemCollectionBase& Collection)

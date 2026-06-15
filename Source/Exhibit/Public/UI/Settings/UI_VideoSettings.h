@@ -33,7 +33,7 @@ protected:
 private:
 	
 	bool bIsInitializing = false;
-	EWindowMode::Type CurrentWindowMode = EWindowMode::Windowed;
+	EWindowMode::Type CurrentWindowMode = EWindowMode::WindowedFullscreen;
 	void ApplySettings();
 	void UpdateResolutionComboBox();
 };

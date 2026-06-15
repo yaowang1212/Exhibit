@@ -4,13 +4,20 @@
 #include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
 
 #include "Data/SoundConfigDataAsset.h"
+#include "Settings/ExhibitGameUserSettings.h"
 #include "Sound/SoundBase.h"
 #include "Kismet/GameplayStatics.h"
 
 void UAudioSFXSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
-	UE_LOG(LogTemp, Log, TEXT("音效子系统初始化"));
+
+	if (UExhibitGameUserSettings* Settings = UExhibitGameUserSettings::Get())
+	{
+		SFXVolume = Settings->GetSFXVolume();
+	}
+
+	UE_LOG(LogTemp, Log, TEXT("音效子系统初始化，音量=%.2f"), SFXVolume);
 }
 
 void UAudioSFXSubsystem::SetSoundConfig(USoundConfigDataAsset* InConfig)
@@ -70,4 +77,10 @@ void UAudioSFXSubsystem::PlayUIClick()
 void UAudioSFXSubsystem::SetVolume(float InVolume)
 {
 	SFXVolume = FMath::Clamp(InVolume, 0.f, 1.f);
+
+	if (UExhibitGameUserSettings* Settings = UExhibitGameUserSettings::Get())
+	{
+		Settings->SetSFXVolume(SFXVolume);
+		Settings->ApplyAndSave();
+	}
 }

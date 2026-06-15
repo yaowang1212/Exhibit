@@ -10,7 +10,6 @@
 UENUM(BlueprintType)
 enum class EGameFlowState : uint8
 {
-	None        UMETA(DisplayName = "None"),
 	MainMenu    UMETA(DisplayName = "MainMenu"),
 	Loading     UMETA(DisplayName = "Loading"),
 	Playing     UMETA(DisplayName = "Playing"),
@@ -52,7 +51,7 @@ private:
 	UFUNCTION()
 	void HandleLevelLoaded();
 
-	EGameFlowState CurrentState = EGameFlowState::None;
+	EGameFlowState CurrentState = EGameFlowState::MainMenu;
 
 	// 最小加载时间（秒）
 	static constexpr float MinLoadingDuration = 1.5f;

@@ -29,7 +29,7 @@ public:
 	float GetVolume() const { return SFXVolume; }
 
 private:
-	float SFXVolume = 0.4f;
+	float SFXVolume = 0.0f;
 
 	UPROPERTY()
 	TObjectPtr<USoundConfigDataAsset> SoundConfig;

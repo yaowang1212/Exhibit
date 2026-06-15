@@ -28,10 +28,6 @@ public:
 	
 	virtual void OnStart() override;
 	
-	// 记录当前窗口模式
-	UPROPERTY()
-	TEnumAsByte<EWindowMode::Type> SavedWindowMode = EWindowMode::Windowed;
-	
 	UPROPERTY(EditDefaultsOnly, Category = "UISubSystem | UI")
 	TSubclassOf<UUI_HUDWidget> HUDWidgetClass;
 

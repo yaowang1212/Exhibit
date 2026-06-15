@@ -4,7 +4,6 @@
 #include "AnimNotify/AnimNotify_Footstep.h"
 #include "ExhibitGameInstance/SubSystem/AudioSFXSubsystem.h"
 #include "Kismet/GameplayStatics.h"
-#include "Sound/SoundBase.h"
 
 void UAnimNotify_Footstep::Notify(USkeletalMeshComponent* MeshComp,
 	UAnimSequenceBase* Animation,

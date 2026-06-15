@@ -71,7 +71,7 @@ private:
 	TArray<TSoftObjectPtr<USoundBase>> Playlist;
 
 	int32 CurrentIndex = 0;
-	float Volume = 0.5f;
+	float Volume = 0.0f;
 	bool bShuffle = false;
 	bool bIsPlaying = false;
 };

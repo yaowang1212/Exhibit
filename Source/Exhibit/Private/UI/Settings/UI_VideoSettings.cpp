@@ -1,6 +1,5 @@
 ﻿#include "UI/Settings/UI_VideoSettings.h"
 #include "Components/ComboBoxString.h"
-#include "ExhibitGameInstance/ExhibitGameInstance.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -13,14 +12,6 @@ void UUI_VideoSettings::NativeConstruct()
     // 从 UGameUserSettings 读取实际保存的窗口模式（持久化数据）
     UGameUserSettings* UserSettings = GEngine->GetGameUserSettings();
     CurrentWindowMode = UserSettings->GetFullscreenMode();
-
-    // 同步到 GameInstance 以备其他系统使用
-    UExhibitGameInstance* GI = Cast<UExhibitGameInstance>(
-        UGameplayStatics::GetGameInstance(GetWorld()));
-    if (GI)
-    {
-        GI->SavedWindowMode = CurrentWindowMode;
-    }
 
     if (WindowModeComboBox)
     {
@@ -95,15 +86,6 @@ void UUI_VideoSettings::OnWindowModeChanged(FString SelectedItem, ESelectInfo::T
         CurrentWindowMode = EWindowMode::Windowed;
     }
     
-    // 保存到 GameInstance
-    UExhibitGameInstance* GI = Cast<UExhibitGameInstance>(
-        UGameplayStatics::GetGameInstance(GetWorld()));
-    if (GI)
-    {
-        GI->SavedWindowMode = CurrentWindowMode;
-        UE_LOG(LogTemp, Warning, TEXT("保存窗口模式: %d"), (int32)CurrentWindowMode);
-    }
-
     GEngine->GetGameUserSettings()->SetFullscreenMode(CurrentWindowMode);
     ApplySettings();
     UpdateResolutionComboBox();

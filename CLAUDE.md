@@ -6,10 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```powershell
 # Generate project files
-& "C:\Program Files\Epic Games\UE_5.7\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.exe" -projectfiles -project="E:\Project\UEProject\Exhibit\Exhibit.uproject" -game -engine
+& "E:\Software\Unreal5.7\UE_5.7\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.exe" -projectfiles -project="E:\Project\UEProject\Exhibit\Exhibit.uproject" -game -engine
 
-# Compile (from engine directory)
-& "C:\Program Files\Epic Games\UE_5.7\Engine\Build\BatchFiles\Build.bat" ExhibitDevelopment Win64 -Project="E:\Project\UEProject\Exhibit\Exhibit.uproject"
+# Compile (Editor target, Development config)
+& "E:\Software\Unreal5.7\UE_5.7\Engine\Build\BatchFiles\Build.bat" ExhibitEditor Win64 Development -Project="E:\Project\UEProject\Exhibit\Exhibit.uproject"
 
 # Build and run from Editor
 # Open Exhibit.uproject in UE 5.7 Editor, then Tools > Build (or Ctrl+Shift+F5)
@@ -23,7 +23,7 @@ UE 5.7 project for an interactive exhibit/museum experience. Uses `UGameInstance
 
 ```
 GameInstance (UExhibitGameInstance)
-  ├── GameFlowSubsystem         — State machine (None → MainMenu → Loading → Playing → Paused)
+  ├── GameFlowSubsystem         — State machine (MainMenu → Loading → Playing → Paused)
   ├── UIManagerSubsystem        — Centralized UI lifecycle (HUD, details, settings, menus, loading)
   ├── LevelTransitionSubsystem  — Async level loading with progress broadcast
   ├── AudioMusicSubsystem       — BGM playlist playback (volume, shuffle, track control)
