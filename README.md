@@ -214,6 +214,8 @@ Exhibit/
 
 ## 版本历史
 
+> 完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。仓库已按版本打好 Git 标签（`v0.1` ~ `v0.8.3`），可在 GitHub 的 **Tags / Releases** 页面按版本切换浏览。
+
 | 版本 | 内容 |
 |---|---|
 | v0.5 | 引入子系统架构，UI 权限从 `PlayerController` 迁移到 `UIManagerSubsystem` |
