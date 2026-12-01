@@ -1,0 +1,38 @@
+# ===== Unreal Engine 生成文件 =====
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+
+# ===== 编译产物 =====
+*.sln
+*.xcodeproj
+*.xcworkspace
+
+# ===== IDE 配置（各自用自己的） =====
+.idea/
+.vs/
+.vscode/
+*.sln.DotSettings.user
+
+# ===== 项目文件 =====
+# .uproject 不要忽略！这是项目入口
+*.DotSettings.user
+
+# ===== 操作系统 =====
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+
+# ===== Claude Code =====
+.claude/
+
+# ===== 临时文件 =====
+*.tmp
+*.log
+
+# ===== 工具产物 / 自动生成 =====
+.archify/
+_GENERATED/
+spawn-out.txt
