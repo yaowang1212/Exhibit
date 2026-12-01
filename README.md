@@ -215,6 +215,8 @@ Exhibit/
 ## 版本历史
 
 > 完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。仓库已按版本打好 Git 标签（`v0.1` ~ `v0.8.3`），可在 GitHub 的 **Tags / Releases** 页面按版本切换浏览。
+>
+> 后续新版本可运行 `scripts\create-releases.ps1` 一键批量创建 GitHub Release（正文自动从 CHANGELOG 抽取）。
 
 | 版本 | 内容 |
 |---|---|
