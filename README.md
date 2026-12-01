@@ -70,6 +70,8 @@ git clone https://github.com/yaowang1212/Exhibit.git
 cd Exhibit
 ```
 
+> **注意**：仓库使用 Git LFS 管理 `.uasset` / `.umap` 等二进制资产，克隆前请先执行 `git lfs install`。若克隆后资产显示为几行文本（LFS 指针），执行 `git lfs pull` 拉取实际内容。
+
 ### 2. 生成工程文件
 
 **方式 A（推荐）**：右键 `Exhibit.uproject` → **Generate Visual Studio project files**。
@@ -237,7 +239,7 @@ Exhibit/
 
 - **分层**：`Actor → Controller → Component → UIManager` 调用链偏长，部分 Widget 会反向驱动流程
 - **生命周期**：子系统初始化顺序与委托解绑仍需加强
-- **资源**：`Content` 下为二进制资产，仓库体积较大，后续建议迁移 Git LFS
+- **资源**：`Content` 下为二进制资产，已用 Git LFS 管理（`.gitattributes`）；历史对象仍为普通 blob，仓库体积不会因此缩小
 - **测试**：目前尚无自动化测试与 CI
 
 ## 参与贡献
